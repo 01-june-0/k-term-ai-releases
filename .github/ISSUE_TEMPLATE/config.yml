@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 설치 · 업데이트 안내 (Install and update guide)
+    url: https://01-june-0.github.io/k-term-ai-releases/#guide
+    about: 설치가 안 되거나 "확인되지 않은 개발자" 경고가 뜨면 먼저 읽어 주세요.
