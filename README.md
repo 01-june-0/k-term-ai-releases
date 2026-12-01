@@ -2,9 +2,9 @@
 
 <h1 align="center">kTerm.AI</h1>
 
-<p align="center"><b>터미널 · SSH · 파일 · AI를 한 화면에</b><br>쓰고 있는 Claude Code · Codex · Antigravity(Gemini) 구독을 터미널 옆에서 바로 씁니다.<br>macOS · Windows 테스트 버전</p>
+<p align="center"><b>터미널 · SSH · 파일 · AI를 한 화면에</b><br>말로 명령을 만들고, AI 에이전트에게 서버 일을 맡깁니다. 쓰던 구독 · API 키 · 로컬 AI 서버를 그대로 연결합니다.<br>macOS · Windows 테스트 버전 · 무료</p>
 
-<p align="center"><a href="https://01-june-0.github.io/k-term-ai-releases/"><b>소개 페이지</b></a> · <a href="https://01-june-0.github.io/k-term-ai-releases/#demo">45초 시연 영상</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/releases/latest">최신 릴리스</a></p>
+<p align="center"><a href="https://01-june-0.github.io/k-term-ai-releases/"><b>소개 페이지</b></a> · <a href="https://01-june-0.github.io/k-term-ai-releases/#demo">시연 영상 (전체 57초 · 에이전트 58초)</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/releases/latest">최신 릴리스</a></p>
 
 <p align="center"><a href="https://01-june-0.github.io/k-term-ai-releases/#demo"><img src="docs/assets/demo-poster.jpg" width="760" alt="시연 영상 보기 (소개 페이지로 이동)"></a></p>
 
@@ -22,21 +22,27 @@ curl -fsSL https://raw.githubusercontent.com/01-june-0/k-term-ai-releases/main/i
 [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; irm https://raw.githubusercontent.com/01-june-0/k-term-ai-releases/main/install.ps1 | iex
 ```
 
-같은 명령을 다시 실행하면 최신 버전으로 업데이트됩니다. 설정과 저장한 호스트는 그대로 남습니다.
-업데이트 전에 kTerm.AI를 먼저 종료하세요 (열린 터미널·SSH 세션은 닫힙니다). kTerm.AI 안의 터미널에서는 업데이트할 수 없습니다.
+새 버전이 나오면 앱 안에 업데이트 안내가 뜨고, **업데이트**를 누르면 내려받아 다시 시작합니다.
+같은 설치 명령을 다시 실행해도 최신 버전으로 업데이트됩니다. 설정과 저장한 호스트는 그대로 남습니다.
+명령으로 업데이트할 때는 kTerm.AI를 먼저 종료하세요 (열린 터미널·SSH 세션은 닫힙니다). kTerm.AI 안의 터미널에서는 업데이트할 수 없습니다.
 
 ## 둘러보기
 
 <table>
 <tr>
-<td><img src="docs/assets/cards/t2.webp" width="260" alt="SSH + SFTP: 접속하면 파일도 바로 옆에"></td>
-<td><img src="docs/assets/cards/a2.webp" width="260" alt="명령어가 기억 안 나면 그냥 말로"></td>
-<td><img src="docs/assets/cards/a5.webp" width="260" alt="비밀번호는 자동으로 가리고 보내요"></td>
+<td><img src="docs/assets/cards/o2.webp" width="260" alt="접속하면 파일도 바로 옆에"></td>
+<td><img src="docs/assets/cards/o4.webp" width="260" alt="명령어는 말로, 비밀번호는 가려서"></td>
+<td><img src="docs/assets/cards/o5.webp" width="260" alt="일은 맡기고, 위험한 건 확인만"></td>
 </tr>
 <tr>
-<td><img src="docs/assets/cards/t5.webp" width="260" alt="서버 4대에 한 번에 입력"></td>
-<td><img src="docs/assets/cards/a4.webp" width="260" alt="에러가 나면 그대로 물어보세요"></td>
-<td><img src="docs/assets/cards/t6.webp" width="260" alt="작은 불편을 하나씩 지웠어요"></td>
+<td><img src="docs/assets/cards/o3.webp" width="260" alt="서버 4대에 한 번에"></td>
+<td><img src="docs/assets/cards/o6.webp" width="260" alt="내 클라우드 폴더로 암호화 동기화"></td>
+<td><img src="docs/assets/cards/o7.webp" width="260" alt="RDP · VNC도 앱 안에서"></td>
+</tr>
+<tr>
+<td><img src="docs/assets/cards/o8.webp" width="260" alt="구독 · API · 로컬 서버까지"></td>
+<td><img src="docs/assets/cards/g5.webp" width="260" alt="자동 실행은 AI가 아니라 kTerm이 정해요"></td>
+<td><img src="docs/assets/cards/o9.webp" width="260" alt="작은 불편을 하나씩 지웠어요"></td>
 </tr>
 </table>
 
@@ -46,7 +52,7 @@ curl -fsSL https://raw.githubusercontent.com/01-june-0/k-term-ai-releases/main/i
 - **macOS**: 위 설치 명령으로 설치하면 바로 열립니다. 릴리스 페이지에서 zip을 직접 받아 풀면 "확인되지 않은 개발자" 경고로 열리지 않으니 설치 명령을 써 주세요.
 - **Windows**: "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 누르세요.
 - macOS에서 처음 실행할 때 키체인 접근을 묻는 창이 뜰 수 있습니다. **항상 허용**을 누르면 됩니다.
-- AI 기능은 설정 → AI에서 구독 CLI(Claude Code · Codex · Antigravity(Gemini)) 또는 API 키(Claude · GPT · Gemini) 중 하나를 고릅니다. CLI는 따로 설치·로그인되어 있어야 하고, 설치 방법은 같은 화면에 있습니다.
+- AI 기능은 설정 → AI에서 구독 CLI(Claude Code · Codex · Antigravity(Gemini)), API 키(Claude · GPT · Gemini), 로컬 AI 서버(Ollama 등) 중 하나를 고릅니다. AI 에이전트는 Antigravity를 뺀 나머지로 쓸 수 있습니다. CLI는 따로 설치·로그인되어 있어야 하고, 설치 방법은 같은 화면에 있습니다.
 
 ## 삭제
 
