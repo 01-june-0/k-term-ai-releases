@@ -52,7 +52,7 @@ curl -fsSL https://raw.githubusercontent.com/01-june-0/k-term-ai-releases/main/i
 - **macOS**: 위 설치 명령으로 설치하면 바로 열립니다. 릴리스 페이지에서 zip을 직접 받아 풀면 "확인되지 않은 개발자" 경고로 열리지 않으니 설치 명령을 써 주세요.
 - **Windows**: "Windows의 PC 보호" 창이 뜨면 **추가 정보 → 실행**을 누르세요.
 - macOS에서 처음 실행할 때 키체인 접근을 묻는 창이 뜰 수 있습니다. **항상 허용**을 누르면 됩니다.
-- AI 기능은 설정 → AI에서 구독 CLI(Claude Code · Codex · Antigravity(Gemini)), API 키(Claude · GPT · Gemini), 로컬 AI 서버(Ollama 등) 중 하나를 고릅니다. AI 에이전트는 Antigravity를 뺀 나머지로 쓸 수 있습니다. CLI는 따로 설치·로그인되어 있어야 하고, 설치 방법은 같은 화면에 있습니다.
+- AI 기능은 설정 → AI에서 구독 CLI(Claude Code · Codex · Antigravity(Gemini)), API 키(Claude · GPT · Gemini), 로컬 AI 서버(Ollama 등) 중 하나를 고릅니다. AI 에이전트는 Antigravity를 뺀 나머지로 쓸 수 있습니다. CLI는 따로 설치·로그인되어 있어야 하고, 설치 방법은 같은 화면에 있습니다. Windows에서는 WSL 안에 설치한 CLI도 쓸 수 있습니다 (설정 → AI → 실행 위치).
 
 ## 삭제
 
