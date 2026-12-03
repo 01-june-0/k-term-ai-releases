@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만든 이야기 — kTerm.AI</title>
+<meta name="description" content="앱 네 개를 오가던 불편에서 시작해, 한 사람이 AI와 짝을 이뤄 11일 동안 만든 터미널 kTerm.AI의 이야기.">
+<meta property="og:title" content="kTerm.AI 만든 이야기">
+<meta property="og:description" content="앱 네 개를 오가던 불편에서 시작해, 한 사람이 AI와 짝을 이뤄 만든 터미널.">
+<meta property="og:image" content="https://01-june-0.github.io/k-term-ai-releases/assets/og.jpg">
+<meta name="theme-color" content="#0b0e18">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="alternate" hreflang="en" href="en/story.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face { font-family: "kTerm Mono"; src: url("assets/fonts/kTermMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "kTerm Mono"; src: url("assets/fonts/kTermMono-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --night: #0b0e18; --night2: #121734; --night-card: #161c38; --night-line: rgba(255,255,255,.1);
+  --on-night: #eef2fa; --on-night-dim: #a3acc4;
+  --paper: #f5f6fb; --white: #fff; --ink: #121629; --ink2: #3d4460; --ink3: #6b7290; --rule: #e3e6f0;
+  --blue: #7c9cff; --blue-ink: #3e5bd9; --violet: #c39bff; --violet-ink: #7a4fd6; --green: #7ee0a8; --green-ink: #12955a;
+  --mono: "kTerm Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; word-break: keep-all; overflow-wrap: anywhere; }
+a { color: var(--blue-ink); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { display: block; max-width: 100%; }
+.wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
+.narrow { width: min(760px, 100% - 40px); margin: 0 auto; }
+.wm { display: inline-flex; align-items: center; font-family: Inter, sans-serif; font-weight: 900; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+.wm svg { width: .42em; height: .66em; margin-right: .24em; filter: drop-shadow(0 0 .18em rgba(126,224,168,.5)); }
+.wm .t { background: linear-gradient(180deg, #fff 15%, #b8c6ff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wm .ai { background: linear-gradient(90deg, #9fb4ff, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+
+.top { position: absolute; inset: 0 0 auto; z-index: 10; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand:hover { text-decoration: none; }
+.brand img { width: 30px; height: 30px; }
+.brand .wm { font-size: 21px; }
+.nav { display: flex; align-items: center; gap: 20px; font-size: 15px; font-weight: 600; }
+.nav a { color: var(--on-night-dim); }
+.nav a:hover { color: #fff; text-decoration: none; }
+.nav .lang { font: 700 13px var(--mono); border: 1px solid var(--night-line); border-radius: 8px; padding: 6px 9px; }
+.nav .cta { color: var(--night); background: var(--green); padding: 8px 16px; border-radius: 10px; font-weight: 800; }
+
+.hero { position: relative; background: var(--night); color: var(--on-night); padding: 150px 0 96px; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(640px 440px at 15% 10%, rgba(124,156,255,.24), transparent 70%), radial-gradient(520px 380px at 90% 40%, rgba(195,155,255,.18), transparent 70%); }
+.hero .wrap { position: relative; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 13px var(--mono); color: var(--blue-ink); }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+.hero .eyebrow { color: var(--green); }
+h1 { margin-top: 22px; font-size: clamp(38px, 6.4vw, 72px); line-height: 1.1; font-weight: 850; letter-spacing: -.045em; }
+h1 .hl { background: linear-gradient(90deg, #9fb4ff, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { margin-top: 24px; max-width: 660px; font-size: clamp(17px, 2.1vw, 20px); color: var(--on-night-dim); line-height: 1.75; }
+.lead b { color: #fff; }
+.facts { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 14px 40px; }
+.facts div { display: flex; flex-direction: column; gap: 4px; }
+.facts b { font: 800 34px/1 Inter, var(--sans); letter-spacing: -.02em; color: #fff; }
+.facts span { font-size: 14.5px; color: var(--on-night-dim); }
+
+section.s { padding: 104px 0; }
+section.s + section.s { border-top: 1px solid var(--rule); }
+h2 { margin-top: 16px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.18; font-weight: 850; letter-spacing: -.035em; }
+.prose { margin-top: 26px; }
+.prose p { font-size: 18px; color: var(--ink2); line-height: 1.85; }
+.prose p + p { margin-top: 18px; }
+.prose b { color: var(--ink); }
+
+.pains { margin-top: 36px; border-top: 2px solid var(--ink); }
+.pains div { display: grid; grid-template-columns: 220px 1fr; gap: 6px 28px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.pains b { font-size: 16.5px; }
+.pains span { font-size: 16px; color: var(--ink2); }
+
+.quote { margin-top: 40px; padding: 26px 30px; background: var(--night); color: var(--on-night); border-radius: 18px; font-size: 19px; line-height: 1.7; }
+.quote b { color: var(--green); }
+
+.time { margin-top: 40px; list-style: none; position: relative; }
+.time::before { content: ""; position: absolute; left: 92px; top: 8px; bottom: 8px; width: 2px; background: var(--rule); }
+.time li { display: grid; grid-template-columns: 76px 1fr; gap: 32px; padding: 14px 0; position: relative; }
+.time li::before { content: ""; position: absolute; left: 87px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--blue-ink); }
+.time li.big::before { background: var(--blue-ink); }
+.time time { font: 700 14px var(--mono); color: var(--ink3); padding-top: 3px; text-align: right; }
+.time b { display: block; font-size: 17.5px; }
+.time span { font-size: 15.5px; color: var(--ink2); }
+
+.rules { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.rules div { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; padding: 24px 26px; }
+.rules .n { font: 800 13px var(--mono); color: var(--violet-ink); }
+.rules h3 { margin-top: 8px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.rules p { margin-top: 8px; font-size: 15.5px; color: var(--ink2); }
+
+.next { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+.next div { padding: 22px 24px 6px 0; }
+.next div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+.next h3 { font-size: 18px; font-weight: 800; }
+.next p { margin-top: 6px; font-size: 15.5px; color: var(--ink2); }
+
+.closing { background: var(--night); color: var(--on-night); text-align: center; padding: 96px 0; }
+.closing h2 { margin-top: 0; }
+.closing p { margin-top: 12px; color: var(--on-night-dim); font-size: 18px; }
+.closing .ctas { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 12px; font-weight: 800; font-size: 16.5px; }
+.btn:hover { text-decoration: none; }
+.btn.primary { background: var(--green); color: var(--night); }
+.btn.ghost { color: var(--on-night); border: 1.5px solid rgba(255,255,255,.28); }
+.note { margin-top: 20px; font-size: 14px; color: var(--ink3); }
+footer { background: var(--night); border-top: 1px solid var(--night-line); padding: 28px 0 40px; color: var(--on-night-dim); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+footer a { color: var(--on-night-dim); text-decoration: underline; text-underline-offset: 3px; }
+footer .wm { font-size: 18px; }
+
+@media (max-width: 860px) {
+  .nav a:not(.cta):not(.lang) { display: none; }
+  .rules { grid-template-columns: 1fr; }
+  .next { grid-template-columns: 1fr; }
+  .next div, .next div + div { padding: 18px 0 12px; border-left: 0; }
+  .next div + div { border-top: 1px solid var(--rule); }
+  .pains div { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap, .narrow { width: calc(100% - 32px); }
+  .hero { padding: 116px 0 72px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
+  section.s { padding: 72px 0; }
+  .time::before { left: 6px; }
+  .time li { grid-template-columns: 1fr; gap: 2px; padding-left: 30px; }
+  .time li::before { left: 1px; }
+  .time time { text-align: left; }
+  .quote { padding: 22px; font-size: 17px; }
+  .closing .btn { flex: 1 1 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon-64.png" alt=""><span class="wm"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#7ee0a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">kTerm</span><span class="ai">.AI</span></span></a>
+    <nav class="nav">
+      <a href="./#features">기능</a>
+      <a href="./#news">업데이트 소식</a>
+      <a href="./#guide">설치 안내</a>
+      <a class="lang" href="en/story.html" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a class="cta" href="./#install">설치하기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">만든 이야기</span>
+    <h1>앱 네 개를 오가다<br><span class="hl">하나로 만들었습니다</span></h1>
+    <p class="lead">웹 서비스를 개발하는 풀스택 개발자 한 명이, 매일 터미널 · SSH 클라이언트 · 파일 전송 앱 · AI 에이전트를 오가던 불편을 직접 고치려고 시작했습니다. 설계부터 코드까지 <b>AI와 짝을 이뤄</b> 만들었고, 만든 사람이 매일 쓰면서 다듬고 있어요.</p>
+    <div class="facts">
+      <div><b>11일</b><span>첫 줄부터 0.1.8까지</span></div>
+      <div><b>112번</b><span>커밋, 모두 AI와 함께</span></div>
+      <div><b>9번</b><span>테스터에게 배포</span></div>
+      <div><b>1명</b><span>만든 사람 + AI</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="narrow">
+    <span class="eyebrow">시작</span>
+    <h2>복사해서 붙여 넣는 일이<br>너무 많았습니다.</h2>
+    <div class="prose">
+      <p>서버에 접속하는 앱, 파일을 옮기는 앱, 명령어를 물어보는 AI 창이 모두 따로였습니다. 서버 주소와 경로, 에러 메시지를 앱 사이로 계속 복사해 옮겼고, 에러를 AI에게 붙여 넣다 보면 <b>비밀번호 같은 중요한 정보가 섞여 나갈 뻔하기도</b> 했습니다.</p>
+      <p>회사에서는 Windows, 집에서는 Mac을 쓰다 보니 서버 목록과 키도 기기마다 흩어졌습니다. 쓰던 도구들은 저마다 좋았지만, 한 가지씩 아쉬웠어요.</p>
+    </div>
+    <div class="pains">
+      <div><b>서버 목록 · 키 관리 앱</b><span>여러 기기 동기화가 유료 구독이고, 접속하면 파일 목록이 함께 열리지 않습니다.</span></div>
+      <div><b>올인원 원격 도구</b><span>Windows에서만 돌고, 화면이 오래됐고, 기기 사이 동기화가 없습니다.</span></div>
+      <div><b>파워 터미널</b><span>Mac에서만 돌고, 서버 목록 · 파일 전송 · 키 관리가 없습니다.</span></div>
+      <div><b>AI 에이전트</b><span>에이전트는 내가 접속한 서버를 보지 못해 출력을 복사해 건네야 하고, 직접 맡기면 어떤 명령이 어느 서버에서 실행되는지 지켜보기 어렵습니다.</span></div>
+    </div>
+    <div class="quote">그래서 목표를 한 줄로 정했습니다. <b>터미널 · SSH · 파일 · AI를 한 화면에, macOS와 Windows에서 똑같이.</b></div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="narrow">
+    <span class="eyebrow">만드는 방식</span>
+    <h2>한 사람과 AI가<br>짝을 이뤄 만듭니다.</h2>
+    <div class="prose">
+      <p>kTerm.AI는 한 사람이 AI 코딩 도구와 짝을 이뤄 만들고 있습니다. 반면교사가 되는 앱들을 먼저 조사하고, 요구 사항과 설계를 문서로 정한 뒤, 기능을 작은 단위로 나눠 함께 구현하고 시험합니다. 지금까지의 <b>커밋 112개가 모두 AI와 함께</b> 쓴 것입니다.</p>
+      <p>대신 반드시 지키는 원칙이 하나 있습니다. <b>만든 사람이 직접 먼저 써 본다</b>, 입니다. 첫 버전이 나온 다음 날부터 원래 쓰던 터미널 대신 kTerm.AI를 메인 터미널로 쓰고 있고, 쓰다가 발견한 불편함과 부족함이 다음 업데이트의 시작점이 됩니다. 한글 입력이 끊기는 문제를 첫날 고친 것도 그래서입니다.</p>
+    </div>
+    <ol class="time">
+      <li class="big"><time>11.23</time><div><b>조사 · 설계, 그리고 첫 macOS 버전</b><span>비슷한 앱 세 가지를 조사해 요구 사항을 정하고, 같은 날 로컬 셸 · SSH · 서버 목록이 되는 첫 버전을 만들었습니다.</span></div></li>
+      <li><time>11.24</time><div><b>매일 쓰기 시작</b><span>원래 쓰던 터미널을 내려놓고 kTerm.AI로 일하기 시작. SFTP · 포트 포워딩 · 동시 입력 · AI 도우미가 이어서 들어왔습니다.</span></div></li>
+      <li><time>11.25</time><div><b>화면을 새로 짜고, Windows로</b><span>화면 구성을 다시 설계하고, 쓰던 AI 구독(CLI)을 연결했습니다. 같은 코어로 Windows 버전도 나왔습니다.</span></div></li>
+      <li class="big"><time>11.26</time><div><b>첫 테스터 배포 (0.1.0)</b><span>설치 명령 한 줄과 이 소개 페이지로 테스터에게 처음 내보냈습니다.</span></div></li>
+      <li><time>11.27</time><div><b>앱 안 자동 업데이트</b><span>새 버전이 나오면 앱이 알려 주고, 버튼 한 번으로 바뀝니다.</span></div></li>
+      <li><time>11.29</time><div><b>내 클라우드 폴더로 동기화</b><span>kTerm 서버 없이, 쓰고 있는 클라우드 폴더를 거쳐 암호화한 채로 기기끼리 맞춥니다.</span></div></li>
+      <li class="big"><time>11.30</time><div><b>AI 에이전트 모드 (0.1.4)</b><span>일을 맡기면 AI가 명령을 하나씩 실행하되, 무엇을 바로 실행할지는 kTerm의 규칙이 정합니다.</span></div></li>
+      <li><time>12.01–02</time><div><b>문제 알리기 · 업데이트 내용 보기 · OTP</b><span>테스터가 겪은 문제를 앱 안에서 바로 알릴 수 있게 하고, 2단계 인증 서버도 편하게 접속하도록 했습니다.</span></div></li>
+      <li><time>12.03</time><div><b>WSL 안의 AI CLI (0.1.8)</b><span>Windows의 WSL 안에만 설치한 AI CLI도 쓸 수 있게 했습니다.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <span class="eyebrow">약속</span>
+    <h2>편리함보다 먼저<br>정해 둔 네 가지.</h2>
+    <div class="rules">
+      <div><p class="n">01</p><h3>개발자 서버를 두지 않습니다</h3><p>kTerm 계정도, 동기화 서버도 없습니다. 기기 사이 동기화는 내가 쓰는 클라우드 폴더를 거치고, 내용은 마스터 비밀번호로 잠근 채로만 오갑니다.</p></div>
+      <div><p class="n">02</p><h3>실행 여부는 AI가 정하지 않습니다</h3><p>에이전트가 무엇을 바로 실행할지는 kTerm의 규칙이 정합니다. 위험한 명령은 항상 사람이 확인하고, 사람 없이 끝까지 혼자 도는 실행은 만들지 않습니다.</p></div>
+      <div><p class="n">03</p><h3>쓰던 AI를 그대로</h3><p>새 AI 서비스에 가입시키지 않습니다. 이미 쓰는 구독, API 키, 내 컴퓨터의 AI 서버를 연결하고, 구독 CLI는 도구를 모두 잠근 채로 답만 받아 옵니다.</p></div>
+      <div><p class="n">04</p><h3>한글과 두 OS를 똑같이</h3><p>한글 조합이 끊기지 않게, macOS와 Windows에서 같은 기능과 같은 감각으로. 화면 언어도 다섯 가지를 함께 다듬습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <span class="eyebrow">다음</span>
+    <h2>아직 테스트 버전입니다.</h2>
+    <div class="next">
+      <div><h3>매일 쓰며 다듬기</h3><p>메인 터미널로 계속 사용하면서 부족함을 메꿔 나갑니다. 그리고 테스터 여러분이 알려준 문제를 먼저 고치겠습니다.</p></div>
+      <div><h3>정식 서명</h3><p>지금은 Apple · Microsoft의 정식 서명이 없어, 설치 파일을 직접 받으면 처음 열 때 경고를 한 번 거쳐야 합니다. 설치 명령을 쓰면 더 간단해요. 서명과 공증은 앞으로 할 일입니다.</p></div>
+      <div><h3>모바일 앱</h3><p>같은 코어로 iOS · Android 앱을 만들 계획입니다. 동기화한 서버 목록을 휴대폰에서도 쓰도록.</p></div>
+    </div>
+    <p class="note">써 보다가 불편한 점은 앱의 설정 → 정보 → 문제 알리기나 <a href="https://github.com/01-june-0/k-term-ai-releases/issues/new/choose">GitHub 이슈</a>로 알려 주세요. 다음 업데이트가 됩니다.</p>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>직접 써 보세요.</h2>
+    <p>무료 테스트 버전 · 계정 가입 없음 · macOS · Windows</p>
+    <div class="ctas"><a class="btn primary" href="./#install">설치 명령 보기</a><a class="btn ghost" href="./#news">업데이트 소식</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wm"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#7ee0a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">kTerm</span><span class="ai">.AI</span></span>
+    <span><a href="./">소개 페이지</a> · <a href="https://github.com/01-june-0/k-term-ai-releases">GitHub 저장소</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/releases">모든 릴리스</a> · <a href="en/story.html" hreflang="en">English</a></span>
+  </div>
+</footer>
+</body>
+</html>

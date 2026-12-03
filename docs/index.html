@@ -20,21 +20,25 @@
 @font-face { font-family: "kTerm Mono"; src: url("assets/fonts/kTermMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "kTerm Mono"; src: url("assets/fonts/kTermMono-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 :root {
-  color-scheme: dark;
-  --bg: #0b0e18; --bg2: #11152a; --card: #151a30; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
-  --text: #eef2fa; --dim: #9aa3b8; --faint: #8189a0;
-  --accent: #7c9cff; --violet: #c39bff; --live: #7ee0a8; --warn: #ffcf7a;
+  /* dark band (hero, agent, install, closing) — the app's own colors */
+  --night: #0b0e18; --night2: #121734; --night-card: #161c38; --night-line: rgba(255,255,255,.1);
+  --on-night: #eef2fa; --on-night-dim: #a3acc4;
+  /* light body */
+  --paper: #f5f6fb; --white: #fff; --ink: #121629; --ink2: #3d4460; --ink3: #6b7290; --rule: #e3e6f0;
+  --blue: #7c9cff; --blue-ink: #3e5bd9; --violet: #c39bff; --violet-ink: #7a4fd6; --green: #7ee0a8; --green-ink: #12955a; --warn: #b4740c;
   --mono: "kTerm Mono", ui-monospace, Menlo, Consolas, monospace;
   --sans: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", sans-serif;
-  --wrap: 1120px;
+  --wrap: 1180px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body { font-family: var(--sans); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; word-break: keep-all; overflow-wrap: anywhere; }
-a { color: var(--accent); text-decoration: none; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; word-break: keep-all; overflow-wrap: anywhere; }
+a { color: var(--blue-ink); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img, video { display: block; max-width: 100%; }
-.wrap { width: min(var(--wrap), 100% - 32px); margin: 0 auto; }
+button { font: inherit; }
+.wrap { width: min(var(--wrap), 100% - 40px); margin: 0 auto; }
+code { font: 400 .9em var(--mono); background: rgba(18,22,41,.06); border: 1px solid var(--rule); padding: 1px 6px; border-radius: 6px; word-break: break-all; }
 
 /* ---------- wordmark (same as the app icon / SNS cards) ---------- */
 .wm { display: inline-flex; align-items: center; font-family: Inter, sans-serif; font-weight: 900; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
@@ -42,163 +46,649 @@ img, video { display: block; max-width: 100%; }
 .wm .t { background: linear-gradient(180deg, #fff 15%, #b8c6ff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .wm .ai { background: linear-gradient(90deg, #9fb4ff, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 
-/* ---------- top bar ---------- */
-.top { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  background: rgba(11,14,24,.72); border-bottom: 1px solid var(--line); }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); }
+/* ---------- top bar: transparent over the hero, solid after ---------- */
+.top { position: fixed; inset: 0 0 auto; z-index: 30; transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.top.solid { background: rgba(11,14,24,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--night-line); }
+.brand { display: flex; align-items: center; gap: 10px; }
 .brand:hover { text-decoration: none; }
 .brand img { width: 30px; height: 30px; }
 .brand .wm { font-size: 21px; }
-.nav { display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 600; line-height: 1; }
-.nav a { display: inline-flex; align-items: center; }
-.nav a { color: var(--dim); }
-.nav a:hover { color: var(--text); text-decoration: none; }
-.nav .cta { color: var(--bg); background: var(--live); padding: 9px 16px; border-radius: 999px; }
-.nav .cta:hover { color: var(--bg); filter: brightness(1.08); }
+.nav { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 600; }
+.nav a { color: var(--on-night-dim); }
+.nav a:hover { color: #fff; text-decoration: none; }
+.nav .cta { color: var(--night); background: var(--green); padding: 8px 16px; border-radius: 10px; font-weight: 800; }
+.nav .cta:hover { color: var(--night); filter: brightness(1.06); }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; gap: 9px; height: 52px; padding: 0 22px; border-radius: 12px; font-weight: 800; font-size: 16.5px; cursor: pointer; border: 1.5px solid transparent; white-space: nowrap; }
+.btn:hover { text-decoration: none; }
+.btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.btn.primary { background: var(--green); color: var(--night); box-shadow: 0 10px 30px rgba(126,224,168,.25); }
+.btn.primary:hover { filter: brightness(1.06); }
+.btn.ghost { background: rgba(255,255,255,.04); color: var(--on-night); border-color: rgba(255,255,255,.28); }
+.btn.ghost:hover { background: rgba(255,255,255,.1); }
 
 /* ---------- hero ---------- */
-.hero { position: relative; padding: 84px 0 56px; text-align: center; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 620px; pointer-events: none;
-  background: radial-gradient(520px 340px at 50% 30%, rgba(124,156,255,.22), transparent 70%),
-              radial-gradient(380px 260px at 72% 55%, rgba(195,155,255,.14), transparent 70%); }
-.hero > .wrap { position: relative; }
-.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--dim);
-  border: 1px solid var(--line2); background: rgba(255,255,255,.03); padding: 6px 14px; border-radius: 999px; }
-.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); box-shadow: 0 0 10px var(--live); }
-.hero-icon { width: 112px; height: 112px; margin: 28px auto 0; filter: drop-shadow(0 24px 50px rgba(124,156,255,.28)); }
-h1 { margin-top: 22px; font-size: clamp(34px, 6vw, 62px); line-height: 1.15; font-weight: 800; letter-spacing: -.03em; }
+.hero { position: relative; background: var(--night); color: var(--on-night); padding: 132px 0 0; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(700px 480px at 18% 10%, rgba(124,156,255,.24), transparent 70%),
+              radial-gradient(560px 420px at 88% 30%, rgba(195,155,255,.2), transparent 70%),
+              linear-gradient(180deg, transparent 60%, var(--night2)); }
+/* decoration: the wordmark's prompt chevron + a blinking cursor, drawn big */
+.hero-mark { position: absolute; right: max(-40px, calc(50% - 700px)); top: 70px; width: 520px; height: 520px; pointer-events: none; opacity: .9; }
+.hero-mark .chev { fill: none; stroke: url(#chevGrad); stroke-width: 34; stroke-linecap: round; stroke-linejoin: round; }
+.hero-mark .cur { fill: var(--green); opacity: .85; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero .wrap { position: relative; }
+.news { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--night-line); color: var(--on-night-dim); font-size: 14.5px; font-weight: 600; }
+.news:hover { text-decoration: none; background: rgba(255,255,255,.1); }
+.news .tag { flex: none; background: var(--green); color: var(--night); font-weight: 800; border-radius: 999px; padding: 3px 10px; font-size: 13.5px; }
+.news .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.news .arr { flex: none; color: #fff; }
+h1 { margin-top: 26px; font-size: clamp(40px, 7.2vw, 86px); line-height: 1.08; font-weight: 850; letter-spacing: -.045em; }
 h1 .hl { background: linear-gradient(90deg, #9fb4ff, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { margin: 18px auto 0; max-width: 640px; font-size: clamp(16px, 2.2vw, 19px); color: var(--dim); }
-.lead b { color: var(--text); font-weight: 700; }
+.lead { margin-top: 24px; max-width: 640px; font-size: clamp(17px, 2.1vw, 20px); color: var(--on-night-dim); line-height: 1.7; }
+.lead b { color: #fff; font-weight: 700; }
+.ctas { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+.req { margin-top: 14px; font-size: 14px; color: var(--on-night-dim); }
+.req a { color: var(--on-night-dim); text-decoration: underline; text-underline-offset: 3px; }
+.facts { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px 34px; }
+.facts div { display: flex; align-items: baseline; gap: 8px; }
+.facts b { font: 800 26px/1 Inter, var(--sans); letter-spacing: -.02em; color: #fff; }
+.facts span { font-size: 14.5px; color: var(--on-night-dim); }
 
-/* ---------- install box ---------- */
-.install { margin: 38px auto 0; max-width: 760px; text-align: left; background: linear-gradient(180deg, rgba(21,26,48,.95), rgba(14,18,34,.95));
-  border: 1px solid var(--line2); border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; }
-.tabs { display: flex; border-bottom: 1px solid var(--line); }
-.tab { flex: 1; appearance: none; border: 0; background: none; color: var(--dim); font: 700 15px var(--sans); padding: 14px 10px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center; gap: 8px; border-bottom: 2px solid transparent; }
-.tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); background: rgba(124,156,255,.06); }
-.tab svg { width: 16px; height: 16px; fill: currentColor; }
-.panel { padding: 20px 22px 22px; }
-.panel[hidden] { display: none; }
-.where { font-size: 14px; color: var(--dim); margin-bottom: 10px; }
-.where b { color: var(--text); }
-.cmd { display: flex; align-items: stretch; gap: 10px; }
-.cmd pre { flex: 1; min-width: 0; overflow-x: auto; background: #070a12; border: 1px solid var(--line); border-radius: 12px;
-  padding: 14px 16px; font: 400 14px/1.55 var(--mono); color: #dfe6f5; white-space: pre-wrap; word-break: break-all; }
-.cmd pre .p { color: var(--live); user-select: none; }
-.copy { flex: none; appearance: none; border: 1px solid var(--line2); background: rgba(124,156,255,.12); color: var(--text);
-  font: 700 14px var(--sans); border-radius: 12px; padding: 0 16px; cursor: pointer; min-width: 74px; }
-.copy:hover { background: rgba(124,156,255,.22); }
-.copy.done { background: rgba(126,224,168,.18); border-color: rgba(126,224,168,.5); color: var(--live); }
-.small { margin-top: 12px; font-size: 13.5px; color: var(--dim); }
-.small b { color: var(--dim); font-weight: 600; }
-.meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; font-size: 14px; color: var(--faint); }
-.meta span::before { content: "✓ "; color: var(--live); }
+/* ---------- product tour: tabs + app window ---------- */
+.tour { margin-top: 56px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.chip { appearance: none; border: 1px solid var(--night-line); background: rgba(255,255,255,.04); color: var(--on-night-dim); border-radius: 10px; padding: 8px 14px; font-weight: 700; font-size: 14.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.chip .k { font: 700 12px var(--mono); color: var(--blue); }
+.chip.ai .k { color: var(--violet); }
+.chip[aria-selected="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+.chip[aria-selected="true"] .k { color: var(--blue-ink); }
+.chip.ai[aria-selected="true"] .k { color: var(--violet-ink); }
+.chip:hover:not([aria-selected="true"]) { color: #fff; background: rgba(255,255,255,.09); }
+.tour-cap { margin: 18px auto 0; max-width: 760px; text-align: center; font-size: 15.5px; color: var(--on-night-dim); min-height: 3.2em; }
+.tour-cap b { color: #fff; }
+.window { position: relative; margin: 18px auto 0; border-radius: 14px 14px 0 0; overflow: hidden; background: #0d111d; border: 1px solid rgba(255,255,255,.14); border-bottom: 0;
+  box-shadow: 0 -10px 80px rgba(124,156,255,.18), 0 40px 120px rgba(0,0,0,.6); }
+.window .bar { height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: #151a2c; border-bottom: 1px solid rgba(255,255,255,.07); }
+.window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a4058; }
+.window .bar i:nth-child(1) { background: #ff6b6b; } .window .bar i:nth-child(2) { background: #ffcf5a; } .window .bar i:nth-child(3) { background: #5fd38d; }
+.window .bar span { margin-left: 8px; font: 600 12px var(--mono); color: #7f87a3; }
+.window img { width: 100%; height: auto; aspect-ratio: 1600 / 1013; background: #0d111d; }
 
-/* ---------- sections ---------- */
-section.block { padding: 72px 0; border-top: 1px solid var(--line); }
-h2 { margin-top: 8px; font-size: clamp(26px, 4vw, 38px); line-height: 1.25; font-weight: 800; letter-spacing: -.025em; }
-.sub { margin-top: 10px; color: var(--dim); max-width: 720px; }
+/* ---------- light sections ---------- */
+section.s { padding: 112px 0; }
+section.s + section.s { border-top: 1px solid var(--rule); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 13px var(--mono); letter-spacing: .02em; color: var(--blue-ink); text-transform: uppercase; }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+.eyebrow.ai { color: var(--violet-ink); }
+h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.15; font-weight: 850; letter-spacing: -.035em; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; }
+.split h2 { margin-top: 18px; }
+.split p.body { font-size: 18px; color: var(--ink2); line-height: 1.75; }
+.split p.body b { color: var(--ink); }
+.shot { margin-top: 48px; border-radius: 16px; overflow: hidden; border: 1px solid #d7dbe8; background: #0d111d; box-shadow: 0 30px 70px rgba(25,32,70,.16); }
+.shot img { width: 100%; height: auto; aspect-ratio: 1600 / 1013; }
+.points { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+.points div { padding: 22px 26px 4px 0; }
+.points div + div { padding-left: 26px; border-left: 1px solid var(--rule); }
+.points h3 { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+.points p { margin-top: 8px; font-size: 15.5px; color: var(--ink2); }
 
-/* video */
-.video { margin-top: 28px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line2); background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.5); aspect-ratio: 16 / 9; }
+/* video block */
+.video { margin-top: 48px; border-radius: 16px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; box-shadow: 0 30px 70px rgba(25,32,70,.2); }
 .video video { width: 100%; height: 100%; }
-.vid-title { margin-top: 56px; font-size: 22px; }
 
-/* features */
-.feats { margin-top: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.feat { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 20px 18px; }
-.feat .tag { font: 700 12.5px var(--mono); color: var(--accent); }
-.feat h3 { margin-top: 6px; font-size: 18px; font-weight: 700; letter-spacing: -.01em; }
-.feat p { margin-top: 6px; font-size: 14.5px; color: var(--dim); }
-.feat.ai .tag { color: var(--violet); }
+/* agent: a dark band inside the light page */
+section.dark { background: var(--night); color: var(--on-night); border-top: 0 !important; position: relative; overflow: hidden; }
+section.dark::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(640px 400px at 85% 0%, rgba(195,155,255,.18), transparent 70%); }
+section.dark .wrap { position: relative; }
+section.dark .eyebrow { color: var(--violet); }
+section.dark .split p.body { color: var(--on-night-dim); }
+section.dark .split p.body b { color: #fff; }
+section.dark .points { border-top-color: rgba(255,255,255,.7); }
+section.dark .points div + div { border-left-color: var(--night-line); }
+section.dark .points p { color: var(--on-night-dim); }
+section.dark code { background: rgba(255,255,255,.08); border-color: var(--night-line); color: #dfe6f5; }
+section.dark + section.s { border-top: 0; }
+.flow { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.flow div { background: var(--night-card); border: 1px solid var(--night-line); border-radius: 14px; padding: 18px 20px; }
+.flow .lv { font: 700 12.5px var(--mono); padding: 3px 9px; border-radius: 6px; display: inline-block; }
+.flow .ro { color: #7ee0a8; background: rgba(126,224,168,.12); }
+.flow .ch { color: #9fb4ff; background: rgba(124,156,255,.14); }
+.flow .dg { color: #ff9b9b; background: rgba(255,107,107,.14); }
+.flow pre { margin-top: 12px; font: 400 13.5px/1.5 var(--mono); color: #dfe6f5; white-space: pre-wrap; word-break: break-all; }
+.flow p { margin-top: 8px; font-size: 14.5px; color: var(--on-night-dim); }
 
-/* galleries */
-.gal-head { margin-top: 40px; display: flex; align-items: end; justify-content: space-between; gap: 12px; }
-.gal-head h3 { font-size: 20px; font-weight: 800; }
-.gal-nav { display: flex; gap: 8px; }
-.gal-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line2); background: var(--card); color: var(--text);
-  font-size: 18px; cursor: pointer; }
-.gal-nav button:hover { background: #1d2340; }
-.gallery { margin-top: 14px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; scrollbar-width: thin; }
-.gallery button { flex: 0 0 clamp(220px, 27%, 300px); scroll-snap-align: start; border: 0; padding: 0; background: none; cursor: zoom-in;
-  border-radius: 14px; overflow: hidden; outline-offset: 3px; }
-.gallery img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); transition: transform .2s; }
+/* more features: image cards */
+.more { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; }
+.card img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; background: #0d111d; }
+.card .in { padding: 20px 22px 24px; }
+.card .k { font: 700 12.5px var(--mono); color: var(--blue-ink); }
+.card h3 { margin-top: 6px; font-size: 19px; font-weight: 800; letter-spacing: -.01em; }
+.card p { margin-top: 6px; font-size: 15px; color: var(--ink2); }
+.tags { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { background: var(--white); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; font-size: 14.5px; font-weight: 600; color: var(--ink2); }
+
+/* SNS card strip + lightbox */
+.gal-head { margin-top: 56px; display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+.gal-head h3 { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.gal-head h3 span { margin-left: 8px; font-size: 15px; font-weight: 600; color: var(--ink3); }
+.gal-nav { display: flex; gap: 8px; flex: none; }
+.gal-nav button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--rule); background: var(--white); color: var(--ink); font-size: 20px; cursor: pointer; }
+.gal-nav button:hover { border-color: #b9c1dc; }
+.gallery { margin-top: 16px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
+.gallery button { flex: 0 0 clamp(200px, 22%, 260px); scroll-snap-align: start; border: 0; padding: 0; background: none; cursor: zoom-in; border-radius: 14px; outline-offset: 3px; }
+.gallery img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--rule); background: #0d111d; transition: transform .2s; }
 .gallery button:hover img { transform: translateY(-3px); }
-
-/* steps + faq */
-.cols { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
-.box h3 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-.box h3 svg { width: 18px; height: 18px; fill: currentColor; }
-.box ol, .box ul { margin-top: 12px; padding-left: 20px; color: var(--dim); font-size: 15px; }
-.box li + li { margin-top: 8px; }
-.box li b { color: var(--text); }
-code { font: 400 .92em var(--mono); background: rgba(255,255,255,.06); border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; color: #dfe6f5; word-break: break-all; }
-.warn { margin-top: 14px; font-size: 14px; color: var(--warn); background: rgba(255,207,122,.07); border: 1px solid rgba(255,207,122,.2); border-radius: 10px; padding: 10px 12px; }
-details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
-details + details { margin-top: 10px; }
-summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--faint); font-weight: 400; font-size: 20px; line-height: 1; }
-details[open] summary::after { content: "−"; }
-details p, details ul { margin-top: 10px; color: var(--dim); font-size: 15px; }
-details ul { padding-left: 20px; }
-.faq { margin-top: 26px; }
-
-footer { border-top: 1px solid var(--line); padding: 34px 0 48px; color: var(--faint); font-size: 14px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
-footer .wm { font-size: 18px; }
-
-/* lightbox */
 dialog { margin: auto; border: 0; padding: 0; background: transparent; max-width: min(92vw, 560px); }
 dialog::backdrop { background: rgba(5,7,12,.86); backdrop-filter: blur(4px); }
 dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); margin: 0 auto; border-radius: 16px; }
-.lb-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: var(--dim); font: 600 14px var(--sans); }
-.lb-bar button { border: 1px solid var(--line2); background: var(--card); color: var(--text); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; }
+.lb-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: #c9d0e2; font-weight: 600; font-size: 14px; }
+.lb-bar button { border: 1px solid rgba(255,255,255,.2); background: var(--night-card); color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
 
-@media (max-width: 860px) {
-  .feats { grid-template-columns: 1fr 1fr; }
-  .cols { grid-template-columns: 1fr; }
-  .nav a:not(.cta) { display: none; }
+/* "다른 앱에서 넘어와도" highlight row */
+.hi { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.hi div { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; padding: 20px 22px; }
+.hi .k { font: 700 12.5px var(--mono); color: var(--green-ink); }
+.hi h3 { margin-top: 6px; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+.hi p { margin-top: 6px; font-size: 15px; color: var(--ink2); }
+
+/* update news */
+.rels { margin-top: 44px; border-top: 2px solid var(--ink); }
+.rel { display: grid; grid-template-columns: 170px 1fr auto; gap: 8px 28px; align-items: baseline; padding: 22px 4px; border-bottom: 1px solid var(--rule); color: var(--ink); }
+.rel:hover { text-decoration: none; background: rgba(62,91,217,.04); }
+.rel-v b { font: 800 22px/1 Inter, var(--sans); letter-spacing: -.02em; }
+.rel-v span { margin-left: 10px; font-size: 14px; color: var(--ink3); font-weight: 600; }
+.rel ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.rel li { font-size: 15.5px; color: var(--ink2); }
+.rel li + li::before { content: "·"; margin-right: 8px; color: var(--ink3); }
+.rel .fix { font-size: 14px; color: var(--ink3); white-space: nowrap; }
+.rel .fix::after { content: " →"; color: var(--blue-ink); }
+.rel-foot { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: 15px; color: var(--ink3); }
+.star { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; background: #fff8e8; border: 1px solid #f1dfb4; border-radius: 16px; padding: 20px 24px; }
+.star p { font-size: 16.5px; color: #5a4718; }
+.star p b { color: #3d2f0c; }
+.star small { display: block; margin-top: 2px; font-size: 14px; color: #8a7340; }
+.star a { flex: none; display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; font-weight: 800; padding: 11px 18px; border-radius: 10px; }
+.star a:hover { text-decoration: none; filter: brightness(1.2); }
+.star a svg { width: 18px; height: 18px; fill: currentColor; }
+.star a .n { background: rgba(255,255,255,.16); border-radius: 6px; padding: 1px 8px; font: 700 13.5px Inter, var(--sans); }
+
+/* "그래도 안 되면" report strip */
+.report { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: #eef1fb; border-radius: 14px; padding: 18px 22px; }
+.report p { font-size: 15.5px; color: var(--ink2); max-width: 760px; }
+.report p b { color: var(--ink); }
+.report a { flex: none; font-weight: 800; }
+
+/* GitHub icon in the nav */
+.nav .gh { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 8px; }
+.nav .gh svg { width: 20px; height: 20px; fill: currentColor; }
+.nav .gh:hover { background: rgba(255,255,255,.08); }
+.nav .lang { font: 700 13px var(--mono); border: 1px solid var(--night-line); border-radius: 8px; padding: 6px 9px; }
+
+/* privacy */
+.priv { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.priv > div { background: var(--white); border: 1px solid var(--rule); border-radius: 18px; padding: 26px 28px; }
+.priv h3 { font-size: 19px; font-weight: 850; letter-spacing: -.01em; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
+.priv dl { margin-top: 4px; }
+.priv dt { margin-top: 16px; font-size: 16px; font-weight: 800; }
+.priv dt small { margin-left: 6px; font-size: 12.5px; font-weight: 700; color: var(--green-ink); background: rgba(18,149,90,.1); border-radius: 6px; padding: 2px 7px; }
+.priv dd { margin-top: 4px; font-size: 15px; color: var(--ink2); }
+
+/* open source credits */
+.oss { margin-top: 44px; border-top: 2px solid var(--ink); }
+.oss-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px 28px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.oss-row h3 { font-size: 16px; font-weight: 800; padding-top: 2px; }
+.oss-row ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 24px; }
+.oss-row li b { display: block; font-size: 15.5px; font-weight: 800; }
+.oss-row li span { display: block; font-size: 14px; color: var(--ink2); }
+.oss-row li code { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--ink3); }
+.oss-all { margin-top: 24px; background: var(--white); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 20px; }
+.oss-all summary { cursor: pointer; font-weight: 800; }
+.oss-lic { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.oss-lic span { font-size: 13px; background: #eef1fb; border-radius: 999px; padding: 4px 10px; color: var(--ink2); }
+.oss-lic b { color: var(--ink); margin-left: 4px; }
+.oss-all input { margin-top: 14px; width: 100%; font: inherit; font-size: 15px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.oss-n { margin-top: 10px; font-size: 13.5px; color: var(--ink3); }
+.oss-list { margin-top: 8px; list-style: none; max-height: 420px; overflow-y: auto; border-top: 1px solid var(--rule); }
+.oss-list li { display: grid; grid-template-columns: minmax(0, 1.4fr) 70px minmax(0, 1fr); gap: 4px 12px; padding: 7px 2px; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.oss-list a { color: var(--ink); font-weight: 600; }
+.oss-list small { color: var(--ink3); }
+.oss-list .v { font: 400 12.5px var(--mono); color: var(--ink3); margin-left: 6px; }
+.oss-list code { font-size: 12px; justify-self: start; }
+
+/* AI connection: three plan-like cards */
+.plans { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.plan { background: var(--white); border: 1px solid var(--rule); border-radius: 18px; padding: 26px 26px 24px; display: flex; flex-direction: column; }
+.plan .when { align-self: flex-start; font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: 8px; background: #eef1fb; color: var(--ink2); }
+.plan.main { border: 2px solid var(--ink); box-shadow: 0 20px 50px rgba(25,32,70,.1); }
+.plan.main .when { background: var(--ink); color: #fff; }
+.plan h3 { margin-top: 16px; font-size: 24px; font-weight: 850; letter-spacing: -.02em; }
+.plan .who { margin-top: 6px; font-size: 15px; color: var(--ink3); font-weight: 600; }
+.plan .cost { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--rule); font-size: 15.5px; color: var(--ink2); flex: 1; }
+.plan .cost b { color: var(--ink); }
+.plan .ag { margin-top: 14px; font: 700 12.5px var(--mono); color: var(--violet-ink); }
+.plan .ag.off { color: var(--ink3); }
+.note { margin-top: 22px; font-size: 15px; color: var(--ink3); }
+
+/* safety: promise list */
+.promise { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px 72px; align-items: start; }
+.promise h2 { margin-top: 18px; }
+.promise .body { margin-top: 20px; font-size: 18px; color: var(--ink2); line-height: 1.75; }
+.promise ul { list-style: none; }
+.promise li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--rule); font-size: 17px; color: var(--ink2); }
+.promise li:first-child { border-top: 1px solid var(--rule); }
+.promise li b { color: var(--ink); display: block; font-size: 18px; margin-bottom: 4px; }
+.promise li svg { width: 32px; height: 32px; color: var(--blue-ink); }
+
+/* install */
+.steps { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
+.steps div { padding: 26px 28px 8px 0; }
+.steps div + div { padding-left: 28px; border-left: 1px solid var(--rule); }
+.steps .n { font: 800 44px/1 Inter, var(--sans); color: var(--blue-ink); }
+.steps h3 { margin-top: 16px; font-size: 20px; font-weight: 800; }
+.steps p { margin-top: 8px; font-size: 15.5px; color: var(--ink2); }
+.steps p b { color: var(--ink); }
+.panel-wrap { margin-top: 48px; background: var(--night); color: var(--on-night); border-radius: 24px; padding: 34px 36px 30px; position: relative; overflow: hidden; }
+.panel-wrap::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(520px 300px at 100% 100%, rgba(124,156,255,.22), transparent 70%); }
+.panel-wrap > * { position: relative; }
+.tabs { display: inline-flex; gap: 6px; padding: 5px; background: rgba(255,255,255,.06); border-radius: 12px; }
+.tab { appearance: none; border: 0; background: none; color: var(--on-night-dim); font-weight: 800; font-size: 15.5px; padding: 10px 18px; border-radius: 9px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.tab svg { width: 16px; height: 16px; fill: currentColor; }
+.tab[aria-selected="true"] { background: #fff; color: var(--ink); }
+.panel { margin-top: 22px; }
+.panel[hidden] { display: none; }
+.where { font-size: 15px; color: var(--on-night-dim); margin-bottom: 12px; }
+.where b { color: #fff; }
+.cmd { display: flex; align-items: stretch; gap: 10px; }
+.cmd pre { flex: 1; min-width: 0; background: #05070d; border: 1px solid var(--night-line); border-radius: 12px; padding: 16px 18px; font: 400 14.5px/1.6 var(--mono); color: #dfe6f5; white-space: pre-wrap; word-break: break-all; }
+.cmd pre .p { color: var(--green); user-select: none; }
+.copy { flex: none; appearance: none; border: 0; background: var(--green); color: var(--night); font-weight: 800; font-size: 15px; border-radius: 12px; padding: 0 22px; cursor: pointer; min-width: 84px; }
+.copy:hover { filter: brightness(1.06); }
+.copy.done { background: #fff; }
+.small { margin-top: 14px; font-size: 14.5px; color: var(--on-night-dim); }
+.small b { color: #fff; font-weight: 700; }
+.direct { margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--night-line); }
+.direct .dh { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.direct .dh p { font-size: 15px; color: var(--on-night-dim); }
+.direct .dh p b, .direct li b { color: #fff; font-weight: 700; }
+.dl { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.08); border: 1px solid var(--night-line); color: #fff; font-weight: 800; font-size: 15px; padding: 10px 16px; border-radius: 10px; text-decoration: none; }
+.dl:hover { background: rgba(255,255,255,.15); }
+.dl svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dl small { font-weight: 600; font-size: 13.5px; color: var(--on-night-dim); }
+.direct ol { margin: 14px 0 0; padding-left: 22px; font-size: 14.5px; line-height: 1.65; color: var(--on-night-dim); }
+.direct ol li + li { margin-top: 4px; }
+.meta { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--night-line); display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14.5px; color: var(--on-night-dim); }
+.meta span::before { content: "✓ "; color: var(--green); }
+.meta a { color: var(--on-night-dim); text-decoration: underline; text-underline-offset: 3px; margin-left: auto; }
+
+/* stuck? pick what you see */
+.stuck { margin-top: 64px; }
+.stuck h3 { font-size: 24px; font-weight: 850; letter-spacing: -.02em; }
+.stuck h3 span { font-weight: 600; color: var(--ink3); font-size: 17px; margin-left: 6px; }
+.picks { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.pick { appearance: none; text-align: left; background: var(--white); border: 1.5px solid var(--rule); border-radius: 14px; padding: 16px 18px; cursor: pointer; color: var(--ink); }
+.pick:hover { border-color: #b9c1dc; }
+.pick b { display: block; font-size: 16px; font-weight: 800; }
+.pick small { display: block; margin-top: 4px; font-size: 14px; color: var(--ink3); }
+.pick[aria-expanded="true"] { border-color: var(--blue-ink); box-shadow: 0 0 0 3px rgba(62,91,217,.12); }
+.answer { margin-top: 14px; background: var(--white); border: 1px solid var(--rule); border-left: 4px solid var(--blue-ink); border-radius: 12px; padding: 20px 24px; font-size: 16px; color: var(--ink2); }
+.answer[hidden] { display: none; }
+.answer p + p, .answer ul { margin-top: 10px; }
+.answer ul { padding-left: 20px; }
+.answer li + li { margin-top: 8px; }
+.answer b { color: var(--ink); }
+
+/* closing band */
+.closing { background: var(--night); color: var(--on-night); text-align: center; padding: 104px 0; position: relative; overflow: hidden; }
+.closing::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(600px 360px at 50% 120%, rgba(124,156,255,.3), transparent 70%); }
+.closing .wrap { position: relative; }
+.closing img { width: 88px; height: 88px; margin: 0 auto; filter: drop-shadow(0 20px 40px rgba(124,156,255,.3)); }
+.closing h2 { margin-top: 24px; }
+.closing p { margin-top: 14px; color: var(--on-night-dim); font-size: 18px; }
+.closing .ctas { justify-content: center; }
+
+footer { background: var(--night); border-top: 1px solid var(--night-line); padding: 30px 0 44px; color: var(--on-night-dim); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+footer a { color: var(--on-night-dim); text-decoration: underline; text-underline-offset: 3px; }
+footer .wm { font-size: 18px; }
+
+@media (max-width: 1180px) { .nav a.opt { display: none; } .nav { gap: 18px; } }
+@media (max-width: 960px) {
+  .nav a:not(.cta):not(.lang) { display: none; }
+  .hero-mark { width: 360px; height: 360px; right: -120px; top: 60px; opacity: .45; }
+  .split, .promise { grid-template-columns: 1fr; }
+  .split { gap: 18px; }
+  .more, .plans { grid-template-columns: 1fr 1fr; }
+  .hi { grid-template-columns: 1fr; }
+  .priv { grid-template-columns: 1fr; }
+  .oss-row ul { grid-template-columns: 1fr 1fr; }
+  .rel { grid-template-columns: 1fr auto; } .rel ul { grid-column: 1 / -1; grid-row: 2; }
+  .picks { grid-template-columns: 1fr 1fr; }
+  .flow { grid-template-columns: 1fr; }
 }
-@media (max-width: 560px) {
-  .hero { padding-top: 56px; }
-  .feats { grid-template-columns: 1fr; }
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 32px); }
+  .hero { padding-top: 104px; }
+  .hero-mark { width: 260px; height: 260px; right: -110px; top: 70px; opacity: .3; }
+  .ctas .btn { flex: 1 1 100%; justify-content: center; }
+  .oss-row { grid-template-columns: 1fr; }
+  .oss-row ul { grid-template-columns: 1fr; }
+  .oss-list li { grid-template-columns: minmax(0, 1fr) auto; }
+  .oss-list li code { grid-column: 1 / -1; }
+  .ctas .btn.half { flex: 1 1 40%; padding: 0 12px; font-size: 15.5px; }
+  .hi, .rel { grid-template-columns: 1fr; }
+  .rel { gap: 10px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+  .facts div { flex-direction: column; gap: 4px; }
+  .chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .window { border-radius: 10px 10px 0 0; }
+  .window .bar { height: 22px; } .window .bar i { width: 8px; height: 8px; }
+  section.s { padding: 76px 0; }
+  .points, .steps { grid-template-columns: 1fr; }
+  .points div, .steps div { padding: 18px 0 14px !important; border-left: 0 !important; }
+  .points div + div, .steps div + div { border-top: 1px solid var(--rule); }
+  section.dark .points div + div { border-top-color: var(--night-line); }
+  .more, .plans, .picks { grid-template-columns: 1fr; }
+  .gallery button { flex-basis: 70%; }
+  .gal-head h3 span { display: block; margin: 4px 0 0; }
+  .shot { margin-left: -16px; margin-right: -16px; border-radius: 0; border-left: 0; border-right: 0; }
+  .panel-wrap { padding: 22px 18px 20px; border-radius: 18px; margin-left: -4px; margin-right: -4px; }
+  .tabs { display: flex; } .tab { flex: 1; justify-content: center; }
   .cmd { flex-direction: column; }
-  .copy { padding: 10px; }
-  .gallery button { flex-basis: 74%; }
-  section.block { padding: 56px 0; }
+  .copy { padding: 12px; }
+  .meta a { margin-left: 0; }
+  .closing { padding: 80px 0; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gallery img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-mark .cur { animation: none; } .top { transition: none; } }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#"><img src="assets/icon-64.png" alt=""><span class="wm"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#7ee0a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">kTerm</span><span class="ai">.AI</span></span></a>
     <nav class="nav">
-      <a href="#demo">시연 영상</a>
       <a href="#features">기능</a>
+      <a class="opt" href="#agent">AI 에이전트</a>
+      <a class="opt" href="#ai">AI 연결</a>
+      <a href="#news">업데이트 소식</a>
+      <a href="story.html">만든 이야기</a>
       <a href="#guide">설치 안내</a>
+      <a class="gh" href="https://github.com/01-june-0/k-term-ai-releases" aria-label="GitHub 저장소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a class="lang" href="en/" hreflang="en" lang="en" aria-label="English">EN</a>
       <a class="cta" href="#install">설치하기</a>
     </nav>
   </div>
 </header>
 
 <main>
-<section class="hero" id="install">
+<!-- ============ hero ============ -->
+<section class="hero">
+  <svg class="hero-mark" viewBox="0 0 520 520" aria-hidden="true">
+    <defs><linearGradient id="chevGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fb4ff" stop-opacity=".55"/><stop offset="1" stop-color="#c39bff" stop-opacity=".25"/></linearGradient></defs>
+    <path class="chev" d="M150 120 L320 260 L150 400"/>
+    <rect class="cur" x="350" y="370" width="110" height="34" rx="6"/>
+  </svg>
   <div class="wrap">
-    <span class="pill"><span class="dot"></span>macOS · Windows 테스트 버전<span id="ver"></span></span>
-    <img class="hero-icon" src="assets/icon-256.png" alt="kTerm.AI 아이콘">
+    <a class="news" href="#news"><span class="tag">새 버전 <span id="ver">0.1.8</span></span><span class="txt">Windows WSL 안의 AI CLI · 에이전트 모드도 WSL에서 · Windows 에이전트 멈춤 수정</span><span class="arr">→</span></a>
     <h1>터미널, SSH, 파일, AI<br><span class="hl">한 화면에서</span> 끝내세요</h1>
-    <p class="lead">서버를 더블클릭하면 터미널과 파일 목록이 함께 열리고, 명령어가 기억나지 않으면 터미널 옆에서 <b>말로 물어보면</b> 됩니다. 일을 통째로 <b>AI 에이전트에게 맡길</b> 수도 있어요. AI는 쓰고 있는 <b>Claude Code · Codex · Antigravity(Gemini) 구독</b>, API 키, 로컬 AI 서버를 그대로 연결해요(에이전트는 Antigravity를 뺀 나머지로).</p>
+    <p class="lead">서버를 더블클릭하면 터미널과 파일 목록이 함께 열립니다. 명령어가 기억나지 않으면 옆에서 <b>말로 물어보고</b>, 일을 통째로 <b>AI 에이전트에게 맡길</b> 수도 있어요. AI는 쓰고 있는 <b>구독 · API 키 · 로컬 AI 서버</b>를 그대로 연결합니다.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#install" data-os="tab-mac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>macOS에 설치</a>
+      <a class="btn ghost" href="#install" data-os="tab-win"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.5h7.4v7L3 18.5zM11.3 12.5H21V21l-9.7-1.4z"/></svg>Windows에 설치</a>
+      <a class="btn ghost half" href="#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>1분 시연 영상</a>
+      <a class="btn ghost half" href="https://github.com/01-june-0/k-term-ai-releases/releases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub 릴리스</a>
+    </div>
+    <p class="req">무료 테스트 버전 · macOS(Apple silicon · Intel) · Windows 10 · 11(64비트) · <a href="#guide">설치 안내</a></p>
+    <div class="facts">
+      <div><b id="dl-count">116회</b><span>누적 내려받기</span></div>
+      <div><b data-stars>11</b><span>GitHub 별</span></div>
+      <div><b>0개</b><span>만들 계정</span></div>
+      <div><b>3가지</b><span>AI 연결 방식</span></div>
+      <div><b>2개</b><span>OS · macOS · Windows</span></div>
+      <div><b>5개</b><span>화면 언어</span></div>
+    </div>
 
-    <div class="install">
-      <div class="tabs" role="tablist">
+    <div class="tour" id="features">
+      <div class="chips" role="tablist" aria-label="화면 둘러보기">
+        <button class="chip" role="tab" aria-controls="tour-panel" data-shot="01-ssh-sftp" data-cap="<b>SSH + SFTP</b> · 서버를 더블클릭하면 터미널과 파일 목록이 함께 열립니다."><span class="k">01</span>SSH · 파일</button>
+        <button class="chip ai" role="tab" aria-controls="tour-panel" data-shot="22-ov-aicmd" data-cap="<b>명령 만들기</b> · 하고 싶은 일을 말로 적으면 명령을 만들어 줍니다. 읽기 전용인지 먼저 알려 주고, 실행은 내가 누릅니다."><span class="k">02</span>명령 만들기</button>
+        <button class="chip ai" role="tab" aria-controls="tour-panel" data-shot="23-ov-redact" data-cap="<b>보내기 전 미리 보기</b> · AI에 무엇이 가는지 미리 보고 고칩니다. 비밀번호 · API 키 · 토큰은 자동으로 가립니다."><span class="k">03</span>자동 가림</button>
+        <button class="chip ai" role="tab" aria-controls="tour-panel" data-shot="10-ag-approve" data-cap="<b>AI 에이전트</b> · 목표 한 줄을 맡기면 옆 패인에서 명령을 하나씩. 바꾸는 명령은 승인을 받고 실행합니다."><span class="k">04</span>AI 에이전트</button>
+        <button class="chip" role="tab" aria-controls="tour-panel" data-shot="20-ov-split" data-cap="<b>동시 입력</b> · 화면을 나눠 서버를 열고, 한 번 치면 전부에 입력됩니다. tmux 창은 앱 탭으로 봅니다."><span class="k">05</span>동시 입력</button>
+        <button class="chip" role="tab" aria-controls="tour-panel" data-shot="24-ov-sync" data-cap="<b>동기화</b> · 서버 목록 · 키 · 스니펫을 내 클라우드 폴더로, 마스터 비밀번호로 잠근 채 옮깁니다."><span class="k">06</span>동기화</button>
+        <button class="chip" role="tab" aria-controls="tour-panel" data-shot="26-ov-rdp" data-cap="<b>원격 데스크톱</b> · RDP · VNC 화면도 탭으로. 점프 호스트 너머 서버는 SSH 터널을 알아서 만듭니다."><span class="k">07</span>RDP · VNC</button>
+        <button class="chip ai" role="tab" aria-controls="tour-panel" data-shot="27-ov-ai-local" data-cap="<b>AI 설정</b> · Claude Code · Codex · Antigravity 구독, API 키, 내 컴퓨터의 Ollama · LM Studio 중에서 고릅니다."><span class="k">08</span>AI 연결</button>
+      </div>
+      <p class="tour-cap" id="tour-cap" aria-live="polite"></p>
+      <div class="window" id="tour-panel" role="tabpanel" aria-label="화면 둘러보기"><div class="bar"><i></i><i></i><i></i><span>kTerm.AI</span></div><img id="tour-img" src="assets/shots/01-ssh-sftp.webp" alt="kTerm.AI 화면" width="1600" height="1013"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ demo video ============ -->
+<section class="s" id="demo">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">1분 둘러보기</span><h2>앱 네 개 대신<br>하나로.</h2></div>
+      <p class="body">터미널, SSH 클라이언트, 파일 전송 프로그램, AI 채팅 창을 오가던 일을 한 화면에서 해 봅니다. 영상 속 서버와 데이터는 시연용입니다.</p>
+    </div>
+    <div class="video"><video src="assets/demo.mp4" poster="assets/demo-poster.jpg" controls playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<!-- ============ SSH + SFTP ============ -->
+<section class="s">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">SSH + SFTP</span><h2>접속하면 파일이<br>바로 옆에.</h2></div>
+      <p class="body">서버 목록에서 더블클릭 한 번이면 터미널과 파일 목록이 나란히 열립니다. 파일을 받으려고 다른 프로그램을 켜고, 같은 서버에 다시 접속할 필요가 없어요.</p>
+    </div>
+    <div class="shot"><img src="assets/shots/21-ov-sftp.webp" alt="SSH 터미널 옆에 SFTP 파일 목록이 열린 kTerm.AI 화면" loading="lazy" width="1600" height="1013"></div>
+    <div class="points">
+      <div><h3>터미널이 있는 폴더로</h3><p>버튼 한 번으로 파일 목록이 터미널의 현재 폴더를 따라갑니다.</p></div>
+      <div><h3>끌어다 놓으면 업로드</h3><p>내 컴퓨터의 파일을 파일 목록에 놓으면 그 서버 폴더로 올라갑니다.</p></div>
+      <div><h3>점프 호스트 · 포트 포워딩</h3><p>바로 닿지 않는 서버도 점프 호스트를 거쳐 접속하고, 끊기면 자동으로 다시 붙습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI helper ============ -->
+<section class="s">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow ai">AI 도우미</span><h2>명령어가 기억 안 나면<br>말로 물어보세요.</h2></div>
+      <p class="body">터미널 옆 AI 패널에 하고 싶은 일을 적으면 명령을 만들어 줍니다. 에러가 나면 그 출력을 그대로 보내 원인을 묻습니다. <b>명령은 터미널에 넣어 주기만 하고, 실행은 내가 누릅니다.</b></p>
+    </div>
+    <div class="shot"><img src="assets/shots/22-ov-aicmd.webp" alt="AI 패널이 만든 find 명령과 설명" loading="lazy" width="1600" height="1013"></div>
+    <div class="points">
+      <div><h3>읽기 전용인지 먼저</h3><p>만든 명령이 무언가를 바꾸는지 먼저 알려 주고, 바꾸는 명령은 한 번 더 확인합니다.</p></div>
+      <div><h3>보내기 전에 미리 보기</h3><p>AI에 무엇이 가는지 보고 직접 고칠 수 있어요. 비밀번호 · API 키 · 토큰은 자동으로 가립니다.</p></div>
+      <div><h3>도구를 잠근 채 답만</h3><p>Claude Code · Codex · Antigravity는 쓸 수 있는 도구를 모두 잠근 채 실행해, 답만 받아 옵니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ agent (dark band) ============ -->
+<section class="s dark" id="agent">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">AI 에이전트</span><h2>일은 맡기고,<br>위험한 것만 확인하세요.</h2></div>
+      <p class="body">"디스크가 꽉 찼어요" 한 줄을 맡기면 AI가 새로 열린 자기 패인에서 명령을 하나씩 실행합니다. <b>바로 실행할지는 AI가 아니라 kTerm이 정합니다.</b></p>
+    </div>
+    <div class="flow">
+      <div><span class="lv ro">읽기 전용 · 바로 실행</span><pre>df -h
+du -sh /var/* | sort -rh</pre><p>살펴보기만 하는 명령은 묻지 않고 실행합니다.</p></div>
+      <div><span class="lv ch">바꾸는 명령 · 승인 후</span><pre>sudo journalctl --vacuum-size=1G</pre><p>무언가 바꾸는 명령은 승인을 받은 뒤에 실행합니다.</p></div>
+      <div><span class="lv dg">위험한 명령 · 항상 확인</span><pre>rm -rf /var/log/app/archive/*</pre><p>운영 서버로 표시한 곳에서는 서버 이름까지 입력해야 실행됩니다.</p></div>
+    </div>
+    <div class="video"><video src="assets/agent.mp4" poster="assets/agent-poster.jpg" controls playsinline preload="metadata"></video></div>
+    <div class="points">
+      <div><h3>서버 · 그룹마다 허용 범위</h3><p>어디까지 바로 실행할지 서버나 그룹마다 따로 정합니다.</p></div>
+      <div><h3>서버 파일은 diff + 백업</h3><p>서버의 설정 파일을 고칠 때는 바뀌는 줄을 보여 주고, 원본을 남겨 둡니다.</p></div>
+      <div><h3>쓰는 AI</h3><p>Claude Code · Codex 구독, API 키, 로컬 AI 서버로 씁니다(Antigravity는 아직 제외).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ more features ============ -->
+<section class="s">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">그리고 더</span><h2>매일 쓰는 작은 불편을<br>하나씩 지웠어요.</h2></div>
+      <p class="body">서버 여러 대를 한꺼번에 다루고, 다른 컴퓨터에서도 같은 서버 목록을 쓰고, 윈도우 서버 화면까지 같은 앱에서 엽니다.</p>
+    </div>
+    <div class="more">
+      <div class="card"><img src="assets/shots/20-ov-split.webp" alt="화면을 넷으로 나눠 서버 네 대에 동시 입력" loading="lazy" width="1600" height="1013"><div class="in"><p class="k">동시 입력 · tmux</p><h3>서버 여러 대에 한 번에</h3><p>화면을 나눠 서버를 열고, 한 번 치면 전부에(⌘⌥I · Ctrl+Shift+Alt+I). tmux 창은 앱 탭, 패인은 분할로 봅니다.</p></div></div>
+      <div class="card"><img src="assets/shots/24-ov-sync.webp" alt="내 클라우드 폴더를 고르는 동기화 설정" loading="lazy" width="1600" height="1013"><div class="in"><p class="k">동기화</p><h3>내 클라우드 폴더로 암호화 동기화</h3><p>iCloud · Dropbox · Google Drive · OneDrive · NAS 폴더를 거쳐, 마스터 비밀번호로 잠근 채. kTerm 계정 · 서버 · 요금 없음.</p></div></div>
+      <div class="card"><img src="assets/shots/26-ov-rdp.webp" alt="앱 탭 안에 열린 윈도우 서버 원격 데스크톱" loading="lazy" width="1600" height="1013"><div class="in"><p class="k">원격 데스크톱</p><h3>RDP · VNC도 앱 안에서</h3><p>윈도우 서버 화면도 탭으로. 점프 호스트 너머 서버는 SSH 터널을 알아서 만들어 붙습니다.</p></div></div>
+    </div>
+    <div class="hi">
+      <div><p class="k">가져오기</p><h3>쓰던 서버 목록 그대로</h3><p>Termius 양식 CSV와 MobaXterm 세션을 가져옵니다. 다른 앱에서 넘어와도 서버를 다시 적을 필요가 없어요.</p></div>
+      <div><p class="k">OTP · 2단계 인증</p><h3>인증 코드도 앱이</h3><p>OTP를 쓰는 서버에 접속할 때 코드를 만들어 제안하거나 바로 넣습니다. 비밀값은 이 기기의 보안 저장소에만, 동기화하지 않습니다.</p></div>
+      <div><p class="k">연결 재사용</p><h3>같은 서버는 한 번만 로그인</h3><p>같은 서버에 새 탭이나 분할을 열면 열린 연결을 함께 써서, 비밀번호나 OTP를 다시 묻지 않습니다.</p></div>
+    </div>
+    <div class="tags"><span>커맨드 팔레트</span><span>포트 포워딩</span><span>자동 재접속</span><span>탭 · 분할 복원</span><span>tmux 세션 유지</span><span>SFTP 파일 앱 안 편집 · 비교</span><span>이전 명령 자동완성</span><span>셸 통합</span><span>붙여넣기 기록</span><span>Telnet · 시리얼 콘솔</span><span>터미널 안 이미지(imgcat · sixel)</span><span>정확한 한글 조합</span><span>Touch ID · Windows Hello 잠금</span><span>앱 안 업데이트</span><span>테마 · 내 스킨</span><span>5개 언어</span><span>Windows: PowerShell · WSL · Git Bash</span></div>
+
+    <div class="gal-head"><h3>카드로 둘러보기<span>전체 기능 9장 · AI 에이전트 9장</span></h3><div class="gal-nav"><button data-scroll="g-cards" data-dir="-1" aria-label="이전">‹</button><button data-scroll="g-cards" data-dir="1" aria-label="다음">›</button></div></div>
+    <div class="gallery" id="g-cards" data-sets="o:kTerm.AI 기능 소개,g:kTerm.AI AI 에이전트 소개"></div>
+  </div>
+</section>
+
+<!-- ============ AI connection ============ -->
+<section class="s" id="ai">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow ai">AI 연결</span><h2>쓰고 있는 AI를<br>그대로 연결합니다.</h2></div>
+      <p class="body">새 AI 서비스에 가입하지 않아도 됩니다. 이미 쓰는 구독이나 API 키, 내 컴퓨터의 AI 서버 중에서 고르면, 요금은 <b>그 서비스의 방식대로</b>만 나갑니다. 설정 → AI에 설치 방법 안내가 있어요.</p>
+    </div>
+    <div class="plans">
+      <div class="plan main"><span class="when">이미 구독 중이라면</span><h3>구독 CLI</h3><p class="who">Claude Code · Codex · Antigravity(Gemini)</p><p class="cost">설치 · 로그인한 CLI를 그대로 씁니다. <b>쓴 만큼 구독의 사용 한도에서</b> 차감되고, API 키를 따로 만들 필요가 없어요. Windows에서는 <b>WSL 안에 설치한 CLI</b>도 됩니다.</p><p class="ag">에이전트: Claude Code · Codex</p></div>
+      <div class="plan"><span class="when">쓴 만큼 내고 싶다면</span><h3>API 키</h3><p class="who">Claude · GPT · Gemini</p><p class="cost">쓴 만큼 <b>그 회사에</b> 냅니다. 키는 OS 보안 저장소(키체인 · 자격 증명 관리자)에 둡니다.</p><p class="ag">에이전트: 사용 가능</p></div>
+      <div class="plan"><span class="when">내 컴퓨터에서만</span><h3>로컬 AI 서버</h3><p class="who">Ollama · LM Studio 등 OpenAI 호환 주소</p><p class="cost">내 컴퓨터에서 돌리는 모델에 연결합니다. 로컬 서버라면 <b>요청이 내 컴퓨터 밖으로 나가지 않습니다.</b></p><p class="ag">에이전트: 사용 가능</p></div>
+    </div>
+    <p class="note">kTerm.AI는 지금 무료 테스트 버전입니다. kTerm.AI에 따로 내는 요금이나 가입할 계정은 없습니다.</p>
+  </div>
+</section>
+
+<!-- ============ safety ============ -->
+<section class="s" id="safety">
+  <div class="wrap promise">
+    <div>
+      <span class="eyebrow">안전장치</span>
+      <h2>AI가 내 서버에서<br>마음대로 하지 않게.</h2>
+      <p class="body">AI에게 서버를 맡기는 일이 불안하지 않도록, 무엇이 실행되고 무엇이 밖으로 나가는지 언제나 내가 정합니다.</p>
+    </div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><b>AI 도우미는 답만 합니다</b>도구를 쓸 수 없게 잠근 채 실행합니다. 명령은 터미널에 넣어 주기만 하고, 실행 버튼은 내가 누릅니다.</div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M7 9l2 2-2 2"/></svg><div><b>에이전트는 자기 패인에서만</b>직접 시작한 에이전트만 명령을 실행하고, 그것도 새로 열린 자기 패인에서만 합니다.</div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><b>실행 여부는 kTerm이 정합니다</b>기본은 읽기 전용 명령만 바로, 바꾸는 명령은 승인 뒤에. <code>rm -rf</code> 같은 위험한 명령은 항상 확인하고, 운영 서버에서는 서버 이름까지 입력해야 합니다.</div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 20L20 4"/></svg><div><b>비밀번호는 가려서 보냅니다</b>AI로 보내기 전에 비밀번호 · API 키 · 토큰을 자동으로 가립니다. AI 패널에서는 보낼 내용을 미리 보고 고칠 수 있고, 에이전트는 <code>env</code> · <code>.env</code> 같은 민감한 출력을 보내기 전에 묻습니다.</div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg><div><b>키는 OS 보안 저장소에</b>저장한 비밀번호와 키는 키체인 · 자격 증명 관리자에 둡니다. 동기화를 켜면 암호화한 채로만 내 클라우드 폴더를 오가고, 키마다 「이 기기에만」으로 뺄 수 있습니다.</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ privacy ============ -->
+<section class="s" id="privacy">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">개인정보</span><h2>kTerm 계정도,<br>kTerm 서버도 없습니다.</h2></div>
+      <p class="body">kTerm.AI는 <b>사용 통계를 모으지 않습니다.</b> 원격 측정이나 오류 자동 수집 도구도 들어 있지 않아요. 앱이 스스로 연결하는 곳은 업데이트를 확인하는 GitHub 한 곳뿐이고, 나머지 연결은 모두 내가 시작합니다.</p>
+    </div>
+    <div class="priv">
+      <div>
+        <h3>밖으로 나가는 것 — 이게 전부입니다</h3>
+        <dl>
+          <dt>업데이트 확인</dt><dd>GitHub 배포 저장소의 버전 파일 하나를 받습니다. 시작할 때, 켜 둔 동안 4시간마다, 1시간 넘게 지나 창을 다시 볼 때 확인하고, 버전이나 기기 정보는 붙이지 않습니다. 설정 → 정보에서 끌 수 있어요.</dd>
+          <dt>AI 요청</dt><dd>내가 보낼 때만, 이 컴퓨터에서 고른 AI 회사로 바로 갑니다(중계 서버 없음). 비밀번호 · 키 · 토큰은 가리지만 서버 이름과 현재 폴더는 함께 갈 수 있어요(현재 폴더는 끌 수 있음). AI 회사와 그 CLI로 간 내용은 그 회사의 정책을 따릅니다.</dd>
+          <dt>문제 알리기</dt><dd>앱이 직접 보내지 않습니다. 내용을 클립보드에 복사하고 GitHub 새 이슈 화면을 열 뿐, 올리는 것은 내가 합니다. 공개 저장소라서 올리기 전에 미리 보기로 확인하게 합니다.</dd>
+          <dt>동기화 <small>켰을 때만</small></dt><dd>앱은 내가 고른 폴더에 암호화한 파일을 쓰기만 하고, 올리는 것은 내 클라우드 앱이 합니다. Argon2id와 XChaCha20-Poly1305로 잠가서, 클라우드 회사에는 파일 이름과 크기만 보입니다.</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>이 컴퓨터에 남는 것</h3>
+        <dl>
+          <dt>비밀번호 · 개인 키 · API 키</dt><dd>macOS 키체인 · Windows 자격 증명 관리자(<code>ai.kterm.app</code>). 동기화를 켜면 암호화한 채 내 클라우드 폴더에도 가고, 키마다 "이 기기에만"으로 뺄 수 있어요.</dd>
+          <dt>서버 목록 · 설정</dt><dd>앱 데이터 폴더. 비밀값은 여기에 쓰지 않습니다. 동기화를 켜면 암호화한 채 함께 갑니다.</dd>
+          <dt>오류 기록</dt><dd>비밀값을 가린 채 최대 14일. 문제 알리기에서 내가 붙일 때만 밖으로 나갑니다.</dd>
+          <dt>에이전트 실행 기록</dt><dd>문서 폴더의 <code>kTerm.AI Logs</code>. 비밀값을 가린 채, 기본 90일 뒤 지웁니다.</dd>
+          <dt>터미널 출력 기록</dt><dd>내가 켰을 때만, 화면에 나온 출력을 그대로 저장합니다.</dd>
+          <dt>AI CLI 로그인</dt><dd>Claude Code의 로그인 토큰은 읽지 않고, Codex · Antigravity는 kTerm 전용 로그인 폴더를 따로 씁니다.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ update news ============ -->
+<section class="s" id="news">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">업데이트 소식</span><h2>테스트 버전이라<br>자주 고칩니다.</h2></div>
+      <p class="body"><span id="cadence">11월 26일 첫 배포 뒤 8일 동안 9번 새 버전을 냈습니다.</span> 앱은 켜져 있는 동안 4시간마다 새 버전을 확인하고, <b>업데이트</b> 버튼 한 번이면 바뀝니다. 바뀐 내용은 앱 안에서도 항목별로 볼 수 있어요.</p>
+    </div>
+    <div class="rels" id="rels">
+      <a class="rel" href="https://github.com/01-june-0/k-term-ai-releases/releases/tag/v0.1.8"><p class="rel-v"><b>0.1.8</b><span>12월 3일</span></p><ul><li>WSL 안의 AI CLI 쓰기 (Windows)</li><li>에이전트 모드에서도 WSL 안의 Claude Code · Codex를 씁니다</li><li>에이전트 패널에서 AI 서비스를 고를 때 이름 앞에 [API] · [구독]…</li></ul><span class="fix">고친 것 1건</span></a>
+      <a class="rel" href="https://github.com/01-june-0/k-term-ai-releases/releases/tag/v0.1.7"><p class="rel-v"><b>0.1.7</b><span>12월 2일</span></p><ul><li>OTP 코드 넣기</li><li>같은 서버 연결 재사용</li><li>로그인 기다리는 재접속 알림</li></ul><span class="fix">고친 것 1건</span></a>
+      <a class="rel" href="https://github.com/01-june-0/k-term-ai-releases/releases/tag/v0.1.6"><p class="rel-v"><b>0.1.6</b><span>12월 1일</span></p><ul><li>업데이트 내용 보기</li><li>업데이트 안내 카드</li></ul><span class="fix">고친 것 3건</span></a>
+      <a class="rel" href="https://github.com/01-june-0/k-term-ai-releases/releases/tag/v0.1.5"><p class="rel-v"><b>0.1.5</b><span>12월 1일</span></p><ul><li>문제 알리기</li><li>오류 기록</li><li>비정상 종료 안내</li><li>그 밖에 1가지</li></ul><span class="fix">릴리스 노트</span></a>
+    </div>
+    <div class="rel-foot"><span>목록은 GitHub 릴리스 노트에서 불러옵니다.</span><a href="https://github.com/01-june-0/k-term-ai-releases/releases">전체 변경 내역 보기 →</a></div>
+    <div class="star"><p><b>써 보고 마음에 들었다면 GitHub에서 별을 눌러 주세요.</b><small>별이 늘면 테스트 버전을 계속 다듬을 힘이 되고, 다른 사람이 kTerm.AI를 찾기도 쉬워집니다.</small></p><a href="https://github.com/01-june-0/k-term-ai-releases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>별 누르기 <span class="n" data-stars>11</span></a></div>
+  </div>
+</section>
+
+<!-- ============ open source ============ -->
+<section class="s" id="oss">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">오픈소스</span><h2>좋은 오픈소스 덕분에<br>만들 수 있었습니다.</h2></div>
+      <p class="body">kTerm.AI 안에는 오픈소스 구성요소 <b>650개</b>가 들어 있습니다(Rust 크레이트 576 · npm 패키지 71 · Windows 구성요소 2 · 글꼴 1). 아래는 주요 프로젝트이고, 라이선스 원문까지 담은 전체 목록은 앱의 <b>설정 → 정보 → 오픈소스 라이선스</b>에서도 볼 수 있습니다.</p>
+    </div>
+    <div class="oss">
+      <div class="oss-row"><h3>앱 틀</h3><ul><li><b>Tauri</b><span>데스크톱 앱 틀 · 화면과 Rust 코어 연결</span><code>Apache-2.0 OR MIT</code></li><li><b>wry · tao</b><span>시스템 웹뷰 · 창과 메뉴</span><code>Apache-2.0 OR MIT · Apache-2.0</code></li><li><b>React</b><span>화면 구성</span><code>MIT</code></li><li><b>Zustand</b><span>화면 상태 관리</span><code>MIT</code></li><li><b>Tokio</b><span>접속 · 전송을 동시에 처리</span><code>MIT</code></li></ul></div>
+      <div class="oss-row"><h3>터미널</h3><ul><li><b>xterm.js</b><span>터미널 화면 그리기</span><code>MIT</code></li><li><b>xterm.js 애드온</b><span>GPU 렌더링 · 검색 · 링크 · 터미널 안 이미지</span><code>MIT</code></li><li><b>portable-pty</b><span>로컬 셸 실행</span><code>MIT</code></li><li><b>serialport</b><span>시리얼 콘솔 접속</span><code>MPL-2.0</code></li></ul></div>
+      <div class="oss-row"><h3>SSH · 네트워크</h3><ul><li><b>russh</b><span>SSH 접속 · 포트 포워딩</span><code>Apache-2.0</code></li><li><b>russh-sftp</b><span>SFTP 파일 전송</span><code>Apache-2.0</code></li><li><b>rustls</b><span>TLS 암호화 통신</span><code>Apache-2.0 OR ISC OR MIT</code></li><li><b>reqwest</b><span>HTTP 요청 · AI 서비스 연결</span><code>MIT OR Apache-2.0</code></li></ul></div>
+      <div class="oss-row"><h3>원격 데스크톱</h3><ul><li><b>IronRDP</b><span>RDP 화면 · 클립보드 · 소리 · 드라이브 공유</span><code>MIT OR Apache-2.0</code></li><li><b>sspi</b><span>RDP 로그인 인증</span><code>MIT OR Apache-2.0</code></li><li><b>noVNC</b><span>VNC 화면 보기</span><code>MPL-2.0</code></li><li><b>arboard</b><span>원격 화면과 클립보드 연결</span><code>MIT OR Apache-2.0</code></li></ul></div>
+      <div class="oss-row"><h3>보안 · 동기화</h3><ul><li><b>keyring</b><span>비밀번호를 키체인 · 자격 증명 관리자에 보관</span><code>MIT OR Apache-2.0</code></li><li><b>argon2</b><span>동기화 비밀번호로 암호화 키 만들기</span><code>MIT OR Apache-2.0</code></li><li><b>chacha20poly1305</b><span>동기화 데이터 암호화</span><code>Apache-2.0 OR MIT</code></li><li><b>bip39</b><span>복구 단어 만들기</span><code>CC0-1.0</code></li><li><b>zxcvbn</b><span>비밀번호 강도 검사</span><code>MIT</code></li><li><b>notify</b><span>동기화 폴더 변화 감지</span><code>CC0-1.0</code></li><li><b>rqrr</b><span>OTP QR 코드 읽기</span><code>(MIT OR Apache-2.0) AND ISC</code></li></ul></div>
+      <div class="oss-row"><h3>편집 · 비교</h3><ul><li><b>CodeMirror 6</b><span>원격 파일 편집기 · 문법 강조</span><code>MIT</code></li><li><b>@codemirror/merge</b><span>저장 전 변경 내용 비교</span><code>MIT</code></li></ul></div>
+      <div class="oss-row"><h3>가져오기</h3><ul><li><b>encoding_rs</b><span>다른 앱의 접속 목록 파일 읽기(EUC-KR · UTF-16)</span><code>(Apache-2.0 OR MIT) AND BSD-3-Clause</code></li></ul></div>
+      <div class="oss-row"><h3>글꼴</h3><ul><li><b>kTerm Mono</b><span>NAVER D2Coding 1.3.2를 터미널용으로 다듬은 기본 글꼴</span><code>OFL-1.1</code></li></ul></div>
+      <div class="oss-row"><h3>Windows</h3><ul><li><b>Microsoft ConPTY</b><span>Windows 콘솔 셸 연결</span><code>MIT</code></li><li><b>WebView2 SDK</b><span>Windows 웹뷰 로더</span><code>BSD-3-Clause</code></li><li><b>windows-rs · webview2-com</b><span>Windows API 호출 · WebView2 설정</span><code>MIT OR Apache-2.0 · MIT</code></li></ul></div>
+    </div>
+    <details class="oss-all" id="oss-all">
+      <summary>전체 650개 목록과 라이선스별 개수 보기</summary>
+      <div class="oss-lic" id="oss-lic"></div>
+      <input type="search" id="oss-q" placeholder="이름이나 라이선스로 찾기 (예: russh, MPL)" aria-label="오픈소스 목록 검색">
+      <p class="oss-n" id="oss-n">불러오는 중…</p>
+      <ol class="oss-list" id="oss-list"></ol>
+    </details>
+    <p class="note">Rust 크레이트 수는 같은 크레이트의 다른 버전까지 센 숫자입니다(이름으로는 534종). 이 페이지의 글꼴 Pretendard · Inter도 SIL 오픈 폰트 라이선스(OFL)입니다.</p>
+  </div>
+</section>
+
+<!-- ============ install ============ -->
+<section class="s" id="guide">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">설치</span><h2>명령 한 줄이면<br>설치됩니다.</h2></div>
+      <p class="body">테스트 버전이라 Apple · Microsoft의 정식 서명이 아직 없습니다. 아래 설치 명령을 쓰면 가장 간단하게 설치되고, 같은 명령으로 업데이트도 됩니다. 터미널이 낯설면 설치 파일을 직접 받아도 됩니다.</p>
+    </div>
+    <div class="steps">
+      <div><p class="n">1</p><h3>명령 붙여 넣기</h3><p>macOS는 <b>터미널</b>, Windows는 <b>PowerShell</b>을 열고 아래 설치 명령을 붙여 넣습니다. 관리자 권한은 필요 없어요.</p></div>
+      <div><p class="n">2</p><h3>처음 실행 안내</h3><p>macOS는 설치가 끝나면 앱이 바로 열리고(<code>응용 프로그램</code>, 쓸 수 없으면 <code>~/Applications</code>), 키체인 접근을 물으면 <b>항상 허용</b>. Windows는 "PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>, 설치 뒤 시작 메뉴에서 <b>kTerm.AI</b>를 엽니다.</p></div>
+      <div><p class="n">3</p><h3>AI 연결하기</h3><p>앱의 <b>설정 → AI</b>에서 쓰고 있는 구독 CLI, API 키, 로컬 AI 서버 중 하나를 고릅니다.</p></div>
+    </div>
+
+    <div class="panel-wrap" id="install">
+      <div class="tabs" role="tablist" aria-label="운영체제">
         <button class="tab" role="tab" id="tab-mac" aria-controls="p-mac" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>macOS</button>
         <button class="tab" role="tab" id="tab-win" aria-controls="p-win" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.5h7.4v7L3 18.5zM11.3 12.5H21V21l-9.7-1.4z"/></svg>Windows</button>
       </div>
@@ -206,92 +696,66 @@ dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); marg
         <p class="where">macOS 기본 <b>터미널</b> 앱을 열고 붙여 넣으세요 · Apple silicon · Intel</p>
         <div class="cmd"><pre id="cmd-mac"><span class="p">$ </span>curl -fsSL https://raw.githubusercontent.com/01-june-0/k-term-ai-releases/main/install.sh | bash</pre><button class="copy" data-copy="cmd-mac">복사</button></div>
         <p class="small">같은 명령을 다시 실행하면 업데이트됩니다. <b>업데이트 전에 kTerm.AI를 종료</b>하고, kTerm.AI 안의 터미널이 아닌 기본 터미널에서 실행하세요.</p>
+        <div class="direct">
+          <div class="dh"><p><b>터미널이 낯설면</b> 앱 파일을 직접 받아도 됩니다.</p><a class="dl" href="https://github.com/01-june-0/k-term-ai-releases/releases/latest/download/kTerm.AI-macos-universal.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>macOS 앱 받기 <small>zip · 약 25MB</small></a></div>
+          <ol><li>받은 zip을 풀고(Safari는 자동으로 풀어 줍니다) <b>kTerm.AI</b>를 <b>응용 프로그램</b> 폴더로 끌어 놓습니다.</li><li>앱을 한 번 열면 서명이 없어 "확인할 수 없습니다" 경고가 뜹니다. <b>완료</b>를 눌러 닫습니다.</li><li><b>시스템 설정 → 개인정보 보호 및 보안</b> 아래쪽에서 <b>그래도 열기</b>를 누르고 암호를 넣은 뒤, 한 번 더 <b>그래도 열기</b>. 이후로는 바로 열립니다.</li></ol>
+          <p class="small">"그래도 열기"는 앱을 열어 본 직후에만 보이니 순서대로 해 주세요. 새 버전은 앱 안의 업데이트 안내로 받습니다.</p>
+        </div>
       </div>
       <div class="panel" id="p-win" role="tabpanel" aria-labelledby="tab-win" hidden>
         <p class="where"><b>PowerShell</b>을 열고 붙여 넣으세요 · Windows 10 · 11 (64비트)</p>
         <div class="cmd"><pre id="cmd-win"><span class="p">&gt; </span>[Net.ServicePointManager]::SecurityProtocol = 'Tls12'; irm https://raw.githubusercontent.com/01-june-0/k-term-ai-releases/main/install.ps1 | iex</pre><button class="copy" data-copy="cmd-win">복사</button></div>
         <p class="small">설치 프로그램이 열리면 안내대로 진행하세요. "Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>. 같은 명령으로 업데이트됩니다.</p>
+        <div class="direct">
+          <div class="dh"><p><b>설치 파일을 직접</b> 받아도 됩니다.</p><a class="dl" href="https://github.com/01-june-0/k-term-ai-releases/releases/latest/download/kTerm.AI-windows-x64-setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>Windows 설치 파일 받기 <small>exe · 약 10MB</small></a></div>
+          <ol><li>Edge가 "일반적으로 다운로드되지 않습니다"라고 하면 <b>… → 유지</b>를 누르고, 한 번 더 물으면 <b>자세히 표시 → 그래도 계속</b>.</li><li>받은 파일을 실행해 "Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>.</li><li>설치 프로그램 안내대로 진행한 뒤 시작 메뉴에서 <b>kTerm.AI</b>를 엽니다.</li></ol>
+          <p class="small">Windows 11의 <b>스마트 앱 컨트롤</b>이 켜져 있으면 서명 없는 앱이 막혀 설치되지 않을 수 있습니다. 새 버전은 앱 안의 업데이트 안내로 받습니다.</p>
+        </div>
       </div>
+      <div class="meta"><span>무료 테스트 버전</span><span>계정 가입 없음</span><span>비밀번호·키는 OS 보안 저장소에</span><a href="https://github.com/01-june-0/k-term-ai-releases/releases">모든 릴리스</a></div>
     </div>
-    <div class="meta"><span>무료 테스트 버전</span><span>계정 가입 없음</span><span>비밀번호·키는 OS 보안 저장소에만</span></div>
+
+    <div class="stuck">
+      <h3>막혔나요?<span>지금 보이는 것을 고르세요.</span></h3>
+      <div class="picks">
+        <button class="pick" aria-expanded="false" aria-controls="ans" data-a="a-gate"><b>"확인할 수 없습니다"</b><small>macOS에서 앱이 열리지 않아요</small></button>
+        <button class="pick" aria-expanded="false" aria-controls="ans" data-a="a-smart"><b>"Windows의 PC 보호"</b><small>파란 경고 창이 떠요</small></button>
+        <button class="pick" aria-expanded="false" aria-controls="ans" data-a="a-key"><b>키체인 접근을 물어요</b><small>처음 실행할 때 macOS</small></button>
+        <button class="pick" aria-expanded="false" aria-controls="ans" data-a="a-ai"><b>AI가 연결되지 않아요</b><small>무엇이 필요한가요?</small></button>
+        <button class="pick" aria-expanded="false" aria-controls="ans" data-a="a-sync"><b>다른 컴퓨터에서도</b><small>같은 서버 목록을 쓰려면</small></button>
+        <button class="pick" aria-expanded="false" aria-controls="ans" data-a="a-update"><b>업데이트하려면</b><small>앱 안에서 · 명령으로</small></button>
+        <button class="pick" aria-expanded="false" aria-controls="ans" data-a="a-remove"><b>삭제하려면</b><small>설정 · 저장한 키까지</small></button>
+        <button class="pick" aria-expanded="false" aria-controls="ans" data-a="a-mobile"><b>모바일 앱은?</b><small>Android · iOS</small></button>
+      </div>
+      <div class="answer" id="ans" hidden></div>
+      <div class="report">
+        <p><b>그래도 안 되면 알려 주세요.</b> 앱의 <b>설정 → 정보 → 문제 알리기…</b>에 무슨 일이 있었는지 적으면, 버전 · OS · 최근 오류 기록을 담아 GitHub 이슈로 올립니다. 올라갈 내용을 먼저 모두 보여 주고, 비밀번호 · 키 · 서버 주소 · 계정 이름은 가립니다. 앱이 열리지 않으면 GitHub에 직접 남겨 주세요.</p>
+        <a href="https://github.com/01-june-0/k-term-ai-releases/issues/new/choose">GitHub에 이슈 남기기 →</a>
+      </div>
+      <template id="a-gate"><p>zip을 직접 받아 설치하면 서명이 없어 처음 열 때 <b>"확인할 수 없습니다"</b> 경고가 뜹니다. 경고를 닫고 <b>시스템 설정 → 개인정보 보호 및 보안</b>에서 <b>그래도 열기</b>를 누르면 이후로는 바로 열립니다. macOS 14 이하에서는 앱을 Control-클릭한 뒤 <b>열기</b>를 눌러도 됩니다.</p><p>위의 <b>설치 명령</b>으로 설치하면 이 경고 없이 바로 열립니다.</p></template>
+      <template id="a-smart"><p>서명하지 않은 테스트 버전이라 나오는 안내입니다. 창의 <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누르면 설치 프로그램이 이어서 열립니다.</p><p>설치 파일을 브라우저로 받았다면 그 전에 Edge가 "일반적으로 다운로드되지 않습니다"라고 할 수 있습니다. <b>… → 유지</b>를 누르세요.</p></template>
+      <template id="a-key"><p>저장한 비밀번호와 키를 키체인에서 꺼내려고 묻는 창입니다. <b>항상 허용</b>을 누르면 다음부터는 묻지 않습니다.</p></template>
+      <template id="a-ai"><p>Claude Code · Codex · Antigravity(Gemini) 중 쓰고 있는 CLI가 설치 · 로그인되어 있으면 그 구독을 그대로 씁니다. Windows에서는 WSL 안에 설치한 CLI도 되고, 설정 → AI → <b>실행 위치</b>에서 고릅니다.</p><p>구독 대신 API 키(Claude · GPT · Gemini)나, 내 컴퓨터의 Ollama · LM Studio 같은 로컬 AI 서버도 됩니다. 앱의 <b>설정 → AI</b>에 설치 방법 안내가 있어요.</p></template>
+      <template id="a-sync"><p><b>설정 → 동기화</b>에서 iCloud Drive · Dropbox · Google Drive · OneDrive · NAS 같은 내 클라우드 폴더를 고르세요. 서버 목록 · 키 · 스니펫 · 설정이 마스터 비밀번호로 잠근 파일로만 그 폴더에 올라가서, 클라우드 회사도 내용을 볼 수 없습니다. kTerm 계정이나 서버는 없어요.</p></template>
+      <template id="a-update"><p>새 버전이 나오면 앱 안에 업데이트 안내가 뜨고, <b>업데이트</b>를 누르면 내려받아 다시 시작합니다. kTerm.AI를 종료한 뒤 같은 설치 명령을 다시 실행해도 됩니다. 설정과 저장한 호스트는 그대로 남고, 다시 시작하면 열려 있던 터미널 · SSH 세션은 닫힙니다.</p></template>
+      <template id="a-remove"><ul>
+        <li><b>macOS</b>: 응용 프로그램의 kTerm.AI를 휴지통으로. 설정까지 지우려면 <code>~/Library/Application Support/ai.kterm.app</code>, <code>~/Library/WebKit/ai.kterm.app</code>, <code>~/Library/Caches/ai.kterm.app</code> 폴더도 지웁니다. 저장한 비밀번호·키는 <b>키체인 접근</b> 앱에서 <code>ai.kterm.app</code>을 검색해 지웁니다.</li>
+        <li><b>Windows</b>: 설정 → 앱 → kTerm.AI → 제거. 제거 화면에서 <b>애플리케이션 데이터 삭제하기</b>를 체크하면 설정도 함께 지워집니다. 저장한 비밀번호·키는 <b>자격 증명 관리자</b> → Windows 자격 증명에서 <code>ai.kterm.app</code> 항목을 지웁니다.</li>
+      </ul></template>
+      <template id="a-mobile"><p>아직 없습니다. Android · iOS 앱은 앞으로 만들 예정이에요.</p></template>
+    </div>
   </div>
 </section>
 
-<section class="block" id="demo">
+<!-- ============ closing ============ -->
+<section class="closing">
   <div class="wrap">
-    <h2>앱 네 개 대신 하나로</h2>
-    <p class="sub">터미널, SSH, 파일 전송, AI 서비스를 오가던 일을 한 화면에서 해 봅니다. 화면의 서버와 데이터는 시연용입니다.</p>
-    <div class="video"><video src="assets/demo.mp4" poster="assets/demo-poster.jpg" controls playsinline preload="metadata"></video></div>
-    <h3 class="vid-title">AI 에이전트 기능 집중 소개</h3>
-    <p class="sub">"디스크가 꽉 찼어요" 한 줄을 맡기면, 읽기 전용 명령은 바로 실행하고 바꾸는 명령은 승인을 받습니다. <code>rm -rf</code> 같은 위험한 명령은 항상 묻고, 운영 서버로 표시한 곳에서는 서버 이름까지 확인받습니다.</p>
-    <div class="video"><video src="assets/agent.mp4" poster="assets/agent-poster.jpg" controls playsinline preload="metadata"></video></div>
-  </div>
-</section>
-
-<section class="block" id="features">
-  <div class="wrap">
-    <h2>매일 쓰는 작은 불편을 하나씩 지웠어요</h2>
-    <div class="feats">
-      <div class="feat"><p class="tag">SSH + SFTP</p><h3>접속하면 파일도 바로 옆에</h3><p>더블클릭으로 터미널과 파일 목록을 함께. 버튼 한 번으로 터미널이 있는 폴더로, 끌어다 놓으면 업로드.</p></div>
-      <div class="feat ai"><p class="tag">AI · 명령 만들기</p><h3>명령어가 기억 안 나면 말로</h3><p>읽기 전용인지 먼저 알려 주고, 바꾸는 명령은 한 번 더 확인합니다. 실행 버튼은 내가 누릅니다.</p></div>
-      <div class="feat ai"><p class="tag">AI · 보내기 전 미리 보기</p><h3>비밀번호는 자동으로 가리고</h3><p>AI에 무엇이 가는지 미리 보고 직접 고칠 수 있어요. 비밀번호 · API 키 · 토큰은 자동으로 가려서 보냅니다.</p></div>
-      <div class="feat ai"><p class="tag">AI 에이전트</p><h3>일은 맡기고, 위험한 건 확인만</h3><p>목표 한 줄이면 AI가 옆 패인에서 명령을 하나씩. 자동 실행은 AI가 아니라 kTerm이 정하고, <code>rm -rf</code> 같은 위험한 명령은 항상 묻습니다.</p></div>
-      <div class="feat ai"><p class="tag">AI 공급자</p><h3>구독 · API · 로컬 서버까지</h3><p>Claude Code · Codex · Antigravity 구독, Claude · GPT · Gemini API 키, 내 컴퓨터의 Ollama · LM Studio.</p></div>
-      <div class="feat"><p class="tag">동시 입력 · tmux</p><h3>서버 여러 대에 한 번에 입력</h3><p>화면을 나눠 서버를 열고, 한 번 치면 전부에(⌘⌥I · Ctrl+Shift+Alt+I). tmux 창은 앱 탭, 패인은 분할로 봅니다.</p></div>
-      <div class="feat"><p class="tag">동기화</p><h3>내 클라우드 폴더로 E2E 동기화</h3><p>iCloud · Dropbox · Google Drive · OneDrive · NAS 폴더를 거쳐 암호화한 채로. kTerm 계정 · 서버 · 요금 없음.</p></div>
-      <div class="feat"><p class="tag">원격 데스크톱</p><h3>RDP · VNC도 앱 안에서</h3><p>윈도우 서버 화면도 탭으로. 점프 호스트 너머 서버는 SSH 터널을 알아서 만들어 붙습니다.</p></div>
-      <div class="feat"><p class="tag">팔레트 · 한글 · 잠금</p><h3>작은 불편을 하나씩</h3><p>커맨드 팔레트, 포트 포워딩, 점프 호스트, 자동 재접속, 정확한 한글 조합, Touch ID · Windows Hello 잠금, 앱 안 업데이트, 5개 언어.</p></div>
-    </div>
-
-    <div class="gal-head"><h3>둘러보기 · 전체 기능</h3><div class="gal-nav"><button data-scroll="g-term" data-dir="-1" aria-label="이전">‹</button><button data-scroll="g-term" data-dir="1" aria-label="다음">›</button></div></div>
-    <div class="gallery" id="g-term" data-cards="o" data-count="9" data-alt="kTerm.AI 기능 소개"></div>
-    <div class="gal-head"><h3>둘러보기 · AI 에이전트</h3><div class="gal-nav"><button data-scroll="g-ai" data-dir="-1" aria-label="이전">‹</button><button data-scroll="g-ai" data-dir="1" aria-label="다음">›</button></div></div>
-    <div class="gallery" id="g-ai" data-cards="g" data-count="9" data-alt="kTerm.AI AI 에이전트 소개"></div>
-  </div>
-</section>
-
-<section class="block" id="guide">
-  <div class="wrap">
-    <h2>처음 설치할 때 알아 둘 것</h2>
-    <p class="sub">테스트 버전이라 Apple · Microsoft의 정식 서명이 아직 없습니다. 위의 설치 명령을 쓰면 가장 간단합니다.</p>
-    <div class="cols">
-      <div class="box">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>macOS</h3>
-        <ol>
-          <li><b>터미널</b> 앱(응용 프로그램 → 유틸리티)을 열고 설치 명령을 붙여 넣습니다.</li>
-          <li>설치가 끝나면 앱이 바로 열립니다. 위치: <code>응용 프로그램</code> (쓸 수 없으면 <code>~/Applications</code>)</li>
-          <li>처음 실행할 때 키체인 접근을 물으면 <b>항상 허용</b>을 누르세요.</li>
-        </ol>
-        <p class="warn">릴리스 페이지에서 zip을 직접 받아 풀면 "확인되지 않은 개발자" 경고로 열리지 않습니다. 설치 명령을 써 주세요.</p>
-      </div>
-      <div class="box">
-        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.5h7.4v7L3 18.5zM11.3 12.5H21V21l-9.7-1.4z"/></svg>Windows</h3>
-        <ol>
-          <li>시작 메뉴에서 <b>PowerShell</b>을 열고 설치 명령을 붙여 넣습니다.</li>
-          <li>kTerm.AI 설치 프로그램이 열리면 안내대로 진행합니다. 관리자 권한은 필요 없어요.</li>
-          <li>설치가 끝나면 시작 메뉴에서 <b>kTerm.AI</b>를 엽니다.</li>
-        </ol>
-        <p class="warn">"Windows의 PC 보호" 창이 뜨면 <b>추가 정보 → 실행</b>을 누르세요. 서명하지 않은 테스트 버전이라 나오는 안내입니다.</p>
-      </div>
-    </div>
-
-    <div class="faq">
-      <details><summary>AI 기능을 쓰려면 무엇이 필요한가요?</summary>
-        <p>Claude Code · Codex · Antigravity(Gemini) 중 쓰고 있는 CLI가 설치·로그인되어 있으면 그 구독을 그대로 씁니다. 구독 대신 API 키(Claude · GPT · Gemini)나, 내 컴퓨터의 Ollama · LM Studio 같은 로컬 AI 서버도 됩니다. 앱의 설정 → AI에 설치 방법 안내가 있어요.</p></details>
-      <details><summary>AI가 제 서버에서 마음대로 명령을 실행하나요?</summary>
-        <p>AI 도우미(명령 만들기 · 출력 설명)는 도구를 쓸 수 없게 잠근 채 답만 합니다. 명령은 터미널에 넣어 주기만 하고, 실행 버튼은 직접 누릅니다.</p>
-        <p>직접 시작한 <b>AI 에이전트</b>만 명령을 실행하고, 그것도 새로 열린 자기 패인에서만 합니다. 바로 실행할지는 AI가 아니라 kTerm이 정해요. 기본은 읽기 전용 명령만 바로, 무언가 바꾸는 명령은 승인한 뒤에 실행하고, <code>rm -rf</code> 같은 위험한 명령은 항상 확인합니다. 운영 서버로 표시하면 위험한 명령은 서버 이름까지 입력해야 실행되고, 서버 · 그룹마다 허용 범위를 정할 수 있어요. 어느 쪽이든 보내기 전에 비밀번호 · API 키 · 토큰은 자동으로 가립니다.</p></details>
-      <details><summary>여러 컴퓨터에서 같은 서버 목록을 쓰려면?</summary>
-        <p>설정 → 동기화에서 iCloud Drive · Dropbox · Google Drive · OneDrive · NAS 같은 내 클라우드 폴더를 고르세요. 서버 목록 · 키 · 스니펫 · 설정이 마스터 비밀번호로 잠근 파일로만 그 폴더에 올라가서, 클라우드 회사도 내용을 볼 수 없습니다. kTerm 계정이나 서버는 없어요.</p></details>
-      <details><summary>업데이트는 어떻게 하나요?</summary>
-        <p>새 버전이 나오면 앱 안에 업데이트 안내가 뜨고, <b>업데이트</b>를 누르면 내려받아 다시 시작합니다. kTerm.AI를 종료한 뒤 같은 설치 명령을 다시 실행해도 됩니다. 설정과 저장한 호스트는 그대로 남고, 다시 시작하면 열려 있던 터미널 · SSH 세션은 닫힙니다.</p></details>
-      <details><summary>삭제하려면?</summary>
-        <ul>
-          <li><b>macOS</b>: 응용 프로그램의 kTerm.AI를 휴지통으로. 설정까지 지우려면 <code>~/Library/Application Support/ai.kterm.app</code>, <code>~/Library/WebKit/ai.kterm.app</code>, <code>~/Library/Caches/ai.kterm.app</code> 폴더도 지웁니다. 저장한 비밀번호·키는 <b>키체인 접근</b> 앱에서 <code>ai.kterm.app</code>을 검색해 지웁니다.</li>
-          <li><b>Windows</b>: 설정 → 앱 → kTerm.AI → 제거. 제거 화면에서 <b>애플리케이션 데이터 삭제하기</b>를 체크하면 설정도 함께 지워집니다. 저장한 비밀번호·키는 <b>자격 증명 관리자</b> → Windows 자격 증명에서 <code>ai.kterm.app</code> 항목을 지웁니다.</li>
-        </ul></details>
-      <details><summary>모바일 앱도 있나요?</summary>
-        <p>아직 없습니다. Android · iOS 앱은 앞으로 만들 예정이에요.</p></details>
+    <img src="assets/icon-256.png" alt="">
+    <h2>터미널 옆에 AI를 두세요.</h2>
+    <p>무료 테스트 버전 · 계정 가입 없음 · macOS · Windows</p>
+    <div class="ctas">
+      <a class="btn primary" href="#install" data-os="tab-mac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>macOS에 설치</a>
+      <a class="btn ghost" href="#install" data-os="tab-win"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.5h7.4v7L3 18.5zM11.3 12.5H21V21l-9.7-1.4z"/></svg>Windows에 설치</a>
     </div>
   </div>
 </section>
@@ -300,7 +764,7 @@ dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); marg
 <footer>
   <div class="wrap">
     <span class="wm"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#7ee0a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">kTerm</span><span class="ai">.AI</span></span>
-    <span><a href="https://github.com/01-june-0/k-term-ai-releases/releases">모든 릴리스</a> · 이상한 동작은 화면 캡처와 함께 배포한 사람에게 알려 주세요</span>
+    <span><a href="https://github.com/01-june-0/k-term-ai-releases">GitHub 저장소</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/releases">모든 릴리스</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/issues/new/choose">문제 알리기</a> · <a href="story.html">만든 이야기</a> · <a href="#oss">오픈소스</a> · <a href="#privacy">개인정보</a> · <a href="en/" hreflang="en">English</a></span>
   </div>
 </footer>
 
@@ -312,7 +776,12 @@ dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); marg
 <script>
 (() => {
   const REPO = "01-june-0/k-term-ai-releases";
-  
+
+  // top bar turns solid once the hero headline scrolls away
+  const top = document.getElementById("top");
+  const onScroll = () => top.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
   // OS tabs: Windows visitors start on the Windows tab
   const tabs = [...document.querySelectorAll(".tab")];
   const pick = (id, focus) => tabs.forEach((t) => {
@@ -331,6 +800,8 @@ dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); marg
   });
   pick("tab-mac");
   if (/Windows/i.test(navigator.userAgent)) pick("tab-win");
+  // "macOS에 설치" / "Windows에 설치" buttons open the matching tab
+  document.querySelectorAll("[data-os]").forEach((a) => a.addEventListener("click", () => pick(a.dataset.os)));
 
   // copy buttons copy the command without the "$ " prompt
   document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
@@ -347,28 +818,50 @@ dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); marg
     setTimeout(() => { b.textContent = "복사"; b.classList.remove("done"); }, 2200);
   }));
 
-  // galleries + lightbox
+  // product tour: chips swap the screenshot + caption
+  const chips = [...document.querySelectorAll(".chip")];
+  const tImg = document.getElementById("tour-img"), tCap = document.getElementById("tour-cap");
+  const showChip = (c, focus) => {
+    chips.forEach((x) => { const on = x === c; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; });
+    tImg.src = `assets/shots/${c.dataset.shot}.webp`;
+    tImg.alt = c.textContent.replace(/^\d+/, "") + " 화면";
+    tCap.innerHTML = c.dataset.cap;
+    if (focus) { c.focus(); c.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+  };
+  chips.forEach((c, i) => {
+    c.addEventListener("click", () => showChip(c));
+    c.addEventListener("keydown", (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); showChip(chips[(i + d + chips.length) % chips.length], true); }
+    });
+  });
+  showChip(chips[0]);
+  // warm the cache so switching tabs doesn't flash
+  addEventListener("load", () => chips.forEach((c) => { new Image().src = `assets/shots/${c.dataset.shot}.webp`; }));
+
+  // SNS card strip (overview o1–9, then agent g1–9) + lightbox
   const all = [];
-  document.querySelectorAll(".gallery").forEach((g) => {
-    const count = Number(g.dataset.count);
-    for (let i = 1; i <= count; i++) {
-      const src = `assets/cards/${g.dataset.cards}${i}.webp`, alt = `${g.dataset.alt} ${i}/${count}`;
+  const gal = document.getElementById("g-cards");
+  gal.dataset.sets.split(",").forEach((set) => {
+    const [key, label] = set.split(":");
+    for (let i = 1; i <= 9; i++) {
+      const src = `assets/cards/${key}${i}.webp`, alt = `${label} ${i}/9`;
       const idx = all.push({ src, alt }) - 1;
       const b = document.createElement("button");
       b.innerHTML = `<img src="${src}" alt="${alt}" loading="lazy" width="1080" height="1350">`;
       b.addEventListener("click", () => show(idx));
-      g.appendChild(b);
+      gal.appendChild(b);
     }
   });
   document.querySelectorAll("[data-scroll]").forEach((b) => b.addEventListener("click", () => {
     const g = document.getElementById(b.dataset.scroll);
     g.scrollBy({ left: Number(b.dataset.dir) * g.clientWidth * 0.8, behavior: "smooth" });
   }));
-  const lb = document.getElementById("lb"), img = document.getElementById("lb-img"), n = document.getElementById("lb-n");
+  const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbN = document.getElementById("lb-n");
   let cur = 0;
   const show = (i) => {
     cur = (i + all.length) % all.length;
-    img.src = all[cur].src; img.alt = all[cur].alt; n.textContent = `${cur + 1} / ${all.length}`;
+    lbImg.src = all[cur].src; lbImg.alt = all[cur].alt; lbN.textContent = `${cur + 1} / ${all.length}`;
     if (!lb.open) lb.showModal();
   };
   document.getElementById("lb-prev").addEventListener("click", () => show(cur - 1));
@@ -376,10 +869,113 @@ dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); marg
   lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
   lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
 
-  // latest version from the GitHub API (the page works without it)
-  fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
+  // full open-source list: loaded only when someone opens it
+  const ossAll = document.getElementById("oss-all");
+  let ossRows = null;
+  const ossRender = () => {
+    const q = document.getElementById("oss-q").value.trim().toLowerCase();
+    const hit = ossRows.filter((r) => !q || (r[0] + " " + r[3]).toLowerCase().includes(q));
+    document.getElementById("oss-n").textContent = q ? `${hit.length}개 찾음 / 전체 ${ossRows.length}개` : `전체 ${ossRows.length}개 · 이름순`;
+    document.getElementById("oss-list").innerHTML = hit.map((r) =>
+      `<li><span>${r[4] ? `<a href="${esc(r[4])}">${esc(r[0])}</a>` : esc(r[0])}<span class="v">${esc(r[1])}</span></span><small>${esc(r[2])}</small><code>${esc(r[3])}</code></li>`).join("");
+  };
+  ossAll.addEventListener("toggle", () => {
+    if (!ossAll.open || ossRows) return;
+    // a script, not fetch(): also works when the page is opened as a local file
+    const tag = document.createElement("script");
+    tag.src = "assets/oss.js";
+    tag.onerror = () => { document.getElementById("oss-n").textContent = "목록을 불러오지 못했습니다. 앱의 설정 → 정보 → 오픈소스 라이선스에서 볼 수 있어요."; };
+    tag.onload = () => {
+      const rows = window.KTERM_OSS || [];
+      ossRows = rows;
+      // "MIT OR Apache-2.0", "Apache-2.0 OR MIT" and "MIT/Apache-2.0" are the same choice: count them together
+      const norm = (l) => /AND|\(/.test(l) ? l : l.split(/\s+OR\s+|\//).map((x) => x.trim()).sort().join(" 또는 ");
+      const cnt = {};
+      rows.forEach((r) => { const k = norm(r[3]); cnt[k] = (cnt[k] || 0) + 1; });
+      document.getElementById("oss-lic").innerHTML = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 10)
+        .map(([k, n]) => `<span>${esc(k)}<b>${n}</b></span>`).join("");
+      ossRender();
+    };
+    document.head.appendChild(tag);
+  });
+  document.getElementById("oss-q").addEventListener("input", () => ossRows && ossRender());
+
+  // "막혔나요?" picker: one answer at a time, click again to close
+  const picks = [...document.querySelectorAll(".pick")], ans = document.getElementById("ans");
+  picks.forEach((p) => p.addEventListener("click", () => {
+    const open = p.getAttribute("aria-expanded") !== "true";
+    picks.forEach((x) => x.setAttribute("aria-expanded", x === p && open));
+    ans.hidden = !open;
+    if (open) { ans.replaceChildren(document.getElementById(p.dataset.a).content.cloneNode(true)); }
+  }));
+
+  // releases from the GitHub API: news list, cadence, download count, version pill (the page works without it)
+  const noteTitle = (t) => {
+    // first ": " outside parentheses — "… (Windows: Ctrl+…)" is not a title break
+    let c = -1, depth = 0;
+    for (let i = 0; i < t.length - 1; i++) {
+      const ch = t[i];
+      if (ch === "(") depth++;
+      else if (ch === ")") depth = Math.max(0, depth - 1);
+      else if (ch === ":" && t[i + 1] === " " && depth === 0) { c = i; break; }
+    }
+    if (c > 0 && c <= 40) {
+      const head = t.slice(0, c);
+      // "Windows: 기본 셸에서 …" → use the rest, tagged with the platform
+      if (/^(Windows|macOS)$/.test(head)) return `${noteTitle(t.slice(c + 2))} (${head})`;
+      return head;
+    }
+    t = t.replace(/\s*\([^()]*\)\s*$/, "");
+    const dot = t.search(/[.。](\s|$)/);
+    if (dot > 0 && dot <= 56) return t.slice(0, dot);
+    if (t.length <= 48) return t.replace(/\.$/, "");
+    const cut = t.slice(0, 46);
+    return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,·]+$/, "") + "…";
+  };
+  const parseNotes = (body) => {
+    const out = { added: [], fixed: [] }; let cur = "added";
+    for (const raw of (body || "").split(/\r?\n/)) {
+      const l = raw.trim();
+      if (/^새 기능/.test(l)) cur = "added";
+      else if (/^고친 것/.test(l)) cur = "fixed";
+      else if (l.startsWith("- ")) out[cur].push(noteTitle(l.slice(2)));
+    }
+    return out;
+  };
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const kDate = (iso) => { const d = new Date(iso); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+  const relRow = (r) => {
+    const n = parseNotes(r.body);
+    const items = (n.added.length ? n.added : n.fixed).slice(0, 3);
+    const more = n.added.length > 3 ? `<li>그 밖에 ${n.added.length - 3}가지</li>` : "";
+    const fix = n.added.length && n.fixed.length ? `고친 것 ${n.fixed.length}건` : "릴리스 노트";
+    return `<a class="rel" href="${esc(r.html_url)}"><p class="rel-v"><b>${esc(r.tag_name.replace(/^v/, ""))}</b><span>${kDate(r.published_at)}</span></p><ul>${items.map((t) => `<li>${esc(t)}</li>`).join("")}${more}</ul><span class="fix">${fix}</span></a>`;
+  };
+  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`)
     .then((r) => (r.ok ? r.json() : null))
-    .then((j) => { if (j && j.tag_name) document.getElementById("ver").textContent = `· 최신 ${j.tag_name}`; })
+    .then((list) => {
+      if (!Array.isArray(list)) return;
+      list = list.filter((r) => !r.draft && !r.prerelease);
+      if (!list.length) return;
+      document.getElementById("rels").innerHTML = list.slice(0, 4).map(relRow).join("");
+      const first = list[list.length - 1].published_at, last = list[0].published_at;
+      const days = Math.round((new Date(last) - new Date(first)) / 864e5) + 1;
+      document.getElementById("cadence").textContent = `${kDate(first)} 첫 배포 뒤 ${days}일 동안 ${list.length}번 새 버전을 냈습니다.`;
+      // installers only: latest.json is fetched by every in-app update check, so it is not a download
+      const dl = list.reduce((s, r) => s + r.assets.filter((a) => a.name !== "latest.json").reduce((n, a) => n + a.download_count, 0), 0);
+      document.getElementById("dl-count").textContent = `${dl.toLocaleString("ko-KR")}회`;
+      // version pill: keep the hand-written notes only while they describe the latest release
+      const v = list[0].tag_name.replace(/^v/, "");
+      if (v !== document.getElementById("ver").textContent) {
+        document.getElementById("ver").textContent = v;
+        const n = parseNotes(list[0].body).added.slice(0, 3);
+        document.querySelector(".news .txt").textContent = n.length ? n.join(" · ") : `${list[0].name || list[0].tag_name} 릴리스 노트`;
+      }
+    })
+    .catch(() => {});
+  fetch(`https://api.github.com/repos/${REPO}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => { if (j && typeof j.stargazers_count === "number") document.querySelectorAll("[data-stars]").forEach((e) => (e.textContent = j.stargazers_count.toLocaleString("ko-KR"))); })
     .catch(() => {});
 })();
 </script>
