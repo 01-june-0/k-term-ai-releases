@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오픈소스 — kTerm.AI</title>
+<meta name="description" content="kTerm.AI에 들어 있는 오픈소스 구성요소 650개의 주요 프로젝트와 전체 목록, 라이선스.">
+<meta property="og:title" content="오픈소스 — kTerm.AI">
+<meta property="og:description" content="kTerm.AI에 들어 있는 오픈소스 구성요소 650개의 주요 프로젝트와 전체 목록, 라이선스.">
+<meta property="og:image" content="https://01-june-0.github.io/k-term-ai-releases/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e18">
+<link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="alternate" hreflang="en" href="https://01-june-0.github.io/k-term-ai-releases/en/oss.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* open-source page: the main page's section heads + the list blocks */
+.oss { margin-top: 44px; border-top: 2px solid var(--ink); }
+.oss-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px 28px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.oss-row h3 { font-size: 16px; font-weight: 800; padding-top: 2px; }
+.oss-row ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 24px; }
+.oss-row li b { display: block; font-size: 15.5px; font-weight: 800; }
+.oss-row li span { display: block; font-size: 14px; color: var(--ink2); }
+.oss-row li code { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--ink3); }
+.oss-all { margin-top: 24px; background: var(--white); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 20px; }
+.oss-lic { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.oss-lic span { font-size: 13px; background: #eef1fb; border-radius: 999px; padding: 4px 10px; color: var(--ink2); }
+.oss-lic b { color: var(--ink); margin-left: 4px; }
+.oss-all input { margin-top: 14px; width: 100%; font: inherit; font-size: 15px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.oss-n { margin-top: 10px; font-size: 13.5px; color: var(--ink3); }
+.oss-list { margin-top: 8px; list-style: none; max-height: 72vh; overflow-y: auto; border-top: 1px solid var(--rule); }
+.oss-list li { display: grid; grid-template-columns: minmax(0, 1.4fr) 70px minmax(0, 1fr); gap: 4px 12px; padding: 7px 2px; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.oss-list a { color: var(--ink); font-weight: 600; }
+.oss-list small { color: var(--ink3); }
+.oss-list .v { font: 400 12.5px var(--mono); color: var(--ink3); margin-left: 6px; }
+.oss-list code { font-size: 12px; justify-self: start; }
+@media (max-width: 960px) {
+  .oss-row ul { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .oss-row { grid-template-columns: 1fr; }
+  .oss-row ul { grid-template-columns: 1fr; }
+  .oss-list li { grid-template-columns: minmax(0, 1fr) auto; }
+  .oss-list li code { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon-64.png" alt=""><span class="wm"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#7ee0a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">kTerm</span><span class="ai">.AI</span></span></a>
+    <nav class="nav">
+      <a href="./#features">기능</a>
+      <a class="opt" href="./#agent">AI 에이전트</a>
+      <a class="opt" href="./#ai">AI 연결</a>
+      <a href="./#news">업데이트 소식</a>
+      <a href="story.html">만든 이야기</a>
+      <a href="./#guide">설치 안내</a>
+      <a class="gh" href="https://github.com/01-june-0/k-term-ai-releases" aria-label="GitHub 저장소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a class="lang" href="en/oss.html" hreflang="en" lang="en" aria-label="English">EN</a>
+      <a class="cta" href="./#install">설치하기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero sub">
+  <div class="wrap">
+    <span class="eyebrow">오픈소스</span>
+    <h1>좋은 오픈소스 덕분에<br><span class="hl">만들 수 있었습니다</span></h1>
+    <p class="lead">kTerm.AI 안에는 오픈소스 구성요소 650개가 들어 있습니다. 분야별 주요 프로젝트와 전체 목록을 정리했습니다. 라이선스 원문까지 담은 목록은 앱의 <b>설정 → 정보 → 오픈소스 라이선스</b>에서도 볼 수 있어요.</p>
+    <div class="facts">
+      <div><b>650개</b><span>오픈소스 구성요소</span></div>
+      <div><b>576</b><span>Rust 크레이트</span></div>
+      <div><b>71</b><span>npm 패키지</span></div>
+      <div><b>3</b><span>Windows 구성요소 · 글꼴</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">주요 프로젝트</span><h2>분야별로 보는<br>주요 프로젝트</h2></div>
+      <p class="body">kTerm.AI의 화면, 터미널, SSH, 원격 데스크톱, 암호화가 각각 어떤 프로젝트 위에서 돌아가는지 정리했습니다.</p>
+    </div>
+    <div class="oss">
+      <div class="oss-row"><h3>앱 틀</h3><ul><li><b>Tauri</b><span>데스크톱 앱 틀 · 화면과 Rust 코어 연결</span><code>Apache-2.0 OR MIT</code></li><li><b>wry · tao</b><span>시스템 웹뷰 · 창과 메뉴</span><code>Apache-2.0 OR MIT · Apache-2.0</code></li><li><b>React</b><span>화면 구성</span><code>MIT</code></li><li><b>Zustand</b><span>화면 상태 관리</span><code>MIT</code></li><li><b>Tokio</b><span>접속 · 전송을 동시에 처리</span><code>MIT</code></li></ul></div>
+      <div class="oss-row"><h3>터미널</h3><ul><li><b>xterm.js</b><span>터미널 화면 그리기</span><code>MIT</code></li><li><b>xterm.js 애드온</b><span>GPU 렌더링 · 검색 · 링크 · 터미널 안 이미지</span><code>MIT</code></li><li><b>portable-pty</b><span>로컬 셸 실행</span><code>MIT</code></li><li><b>serialport</b><span>시리얼 콘솔 접속</span><code>MPL-2.0</code></li></ul></div>
+      <div class="oss-row"><h3>SSH · 네트워크</h3><ul><li><b>russh</b><span>SSH 접속 · 포트 포워딩</span><code>Apache-2.0</code></li><li><b>russh-sftp</b><span>SFTP 파일 전송</span><code>Apache-2.0</code></li><li><b>rustls</b><span>TLS 암호화 통신</span><code>Apache-2.0 OR ISC OR MIT</code></li><li><b>reqwest</b><span>HTTP 요청 · AI 서비스 연결</span><code>MIT OR Apache-2.0</code></li></ul></div>
+      <div class="oss-row"><h3>원격 데스크톱</h3><ul><li><b>IronRDP</b><span>RDP 화면 · 클립보드 · 소리 · 드라이브 공유</span><code>MIT OR Apache-2.0</code></li><li><b>sspi</b><span>RDP 로그인 인증</span><code>MIT OR Apache-2.0</code></li><li><b>noVNC</b><span>VNC 화면 보기</span><code>MPL-2.0</code></li><li><b>arboard</b><span>원격 화면과 클립보드 연결</span><code>MIT OR Apache-2.0</code></li></ul></div>
+      <div class="oss-row"><h3>보안 · 동기화</h3><ul><li><b>keyring</b><span>비밀번호를 키체인 · 자격 증명 관리자에 보관</span><code>MIT OR Apache-2.0</code></li><li><b>argon2</b><span>동기화 비밀번호로 암호화 키 만들기</span><code>MIT OR Apache-2.0</code></li><li><b>chacha20poly1305</b><span>동기화 데이터 암호화</span><code>Apache-2.0 OR MIT</code></li><li><b>bip39</b><span>복구 단어 만들기</span><code>CC0-1.0</code></li><li><b>zxcvbn</b><span>비밀번호 강도 검사</span><code>MIT</code></li><li><b>notify</b><span>동기화 폴더 변화 감지</span><code>CC0-1.0</code></li><li><b>rqrr</b><span>OTP QR 코드 읽기</span><code>(MIT OR Apache-2.0) AND ISC</code></li></ul></div>
+      <div class="oss-row"><h3>편집 · 비교</h3><ul><li><b>CodeMirror 6</b><span>원격 파일 편집기 · 문법 강조</span><code>MIT</code></li><li><b>@codemirror/merge</b><span>저장 전 변경 내용 비교</span><code>MIT</code></li></ul></div>
+      <div class="oss-row"><h3>가져오기</h3><ul><li><b>encoding_rs</b><span>다른 앱의 접속 목록 파일 읽기(EUC-KR · UTF-16)</span><code>(Apache-2.0 OR MIT) AND BSD-3-Clause</code></li></ul></div>
+      <div class="oss-row"><h3>글꼴</h3><ul><li><b>kTerm Mono</b><span>NAVER D2Coding 1.3.2를 터미널용으로 다듬은 기본 글꼴</span><code>OFL-1.1</code></li></ul></div>
+      <div class="oss-row"><h3>Windows</h3><ul><li><b>Microsoft ConPTY</b><span>Windows 콘솔 셸 연결</span><code>MIT</code></li><li><b>WebView2 SDK</b><span>Windows 웹뷰 로더</span><code>BSD-3-Clause</code></li><li><b>windows-rs · webview2-com</b><span>Windows API 호출 · WebView2 설정</span><code>MIT OR Apache-2.0 · MIT</code></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="all">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">전체 목록</span><h2>650개 전체와<br>라이선스별 개수</h2></div>
+      <p class="body">이름이나 라이선스로 찾을 수 있습니다. 이름을 누르면 그 프로젝트의 저장소로 갑니다.</p>
+    </div>
+    <div class="oss-all" id="oss-all">
+      <div class="oss-lic" id="oss-lic"></div>
+      <input type="search" id="oss-q" placeholder="이름이나 라이선스로 찾기 (예: russh, MPL)" aria-label="오픈소스 목록 검색">
+      <p class="oss-n" id="oss-n">불러오는 중…</p>
+      <ol class="oss-list" id="oss-list"></ol>
+    </div>
+    <p class="note">Rust 크레이트 수는 같은 크레이트의 다른 버전까지 센 숫자입니다(이름으로는 534종). 이 페이지의 글꼴 Pretendard · Inter도 SIL 오픈 폰트 라이선스(OFL)입니다.</p>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <img src="assets/icon-256.png" alt="">
+    <h2>터미널 옆에 AI를 두세요.</h2>
+    <p>무료 테스트 버전 · 계정 가입 없음 · macOS · Windows</p>
+    <div class="ctas">
+      <a class="btn primary" href="./#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>macOS에 설치</a>
+      <a class="btn ghost" href="./#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.5h7.4v7L3 18.5zM11.3 12.5H21V21l-9.7-1.4z"/></svg>Windows에 설치</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wm"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#7ee0a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">kTerm</span><span class="ai">.AI</span></span>
+    <span><a href="https://github.com/01-june-0/k-term-ai-releases">GitHub 저장소</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/releases">모든 릴리스</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/issues/new/choose">문제 알리기</a> · <a href="story.html">만든 이야기</a> · <a href="oss.html">오픈소스</a> · <a href="./#privacy">개인정보</a> · <a href="en/oss.html" hreflang="en">English</a></span>
+  </div>
+</footer>
+
+<script>
+// top bar turns solid once the hero scrolls away (same as the main page)
+(() => { const top = document.getElementById("top"); const f = () => top.classList.toggle("solid", scrollY > 40); addEventListener("scroll", f, { passive: true }); f(); })();
+</script>
+<script>
+(() => {
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  // full open-source list
+  let ossRows = null;
+  const ossRender = () => {
+    const q = document.getElementById("oss-q").value.trim().toLowerCase();
+    const hit = ossRows.filter((r) => !q || (r[0] + " " + r[3]).toLowerCase().includes(q));
+    document.getElementById("oss-n").textContent = q ? `${hit.length}개 찾음 / 전체 ${ossRows.length}개` : `전체 ${ossRows.length}개 · 이름순`;
+    document.getElementById("oss-list").innerHTML = hit.map((r) =>
+      `<li><span>${r[4] ? `<a href="${esc(r[4])}">${esc(r[0])}</a>` : esc(r[0])}<span class="v">${esc(r[1])}</span></span><small>${esc(r[2])}</small><code>${esc(r[3])}</code></li>`).join("");
+  };
+  {
+    // a script, not fetch(): also works when the page is opened as a local file
+    const tag = document.createElement("script");
+    tag.src = "assets/oss.js";
+    tag.onerror = () => { document.getElementById("oss-n").textContent = "목록을 불러오지 못했습니다. 앱의 설정 → 정보 → 오픈소스 라이선스에서 볼 수 있어요."; };
+    tag.onload = () => {
+      const rows = window.KTERM_OSS || [];
+      ossRows = rows;
+      // "MIT OR Apache-2.0", "Apache-2.0 OR MIT" and "MIT/Apache-2.0" are the same choice: count them together
+      const norm = (l) => /AND|\(/.test(l) ? l : l.split(/\s+OR\s+|\//).map((x) => x.trim()).sort().join(" 또는 ");
+      const cnt = {};
+      rows.forEach((r) => { const k = norm(r[3]); cnt[k] = (cnt[k] || 0) + 1; });
+      document.getElementById("oss-lic").innerHTML = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 10)
+        .map(([k, n]) => `<span>${esc(k)}<b>${n}</b></span>`).join("");
+      ossRender();
+    };
+    document.head.appendChild(tag);
+  }
+  document.getElementById("oss-q").addEventListener("input", () => ossRows && ossRender());
+})();
+</script>
+</body>
+</html>

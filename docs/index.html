@@ -12,92 +12,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0e18">
 <link rel="icon" type="image/png" href="assets/icon-64.png">
+<link rel="alternate" hreflang="en" href="https://01-june-0.github.io/k-term-ai-releases/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-@font-face { font-family: "kTerm Mono"; src: url("assets/fonts/kTermMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "kTerm Mono"; src: url("assets/fonts/kTermMono-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-:root {
-  /* dark band (hero, agent, install, closing) — the app's own colors */
-  --night: #0b0e18; --night2: #121734; --night-card: #161c38; --night-line: rgba(255,255,255,.1);
-  --on-night: #eef2fa; --on-night-dim: #a3acc4;
-  /* light body */
-  --paper: #f5f6fb; --white: #fff; --ink: #121629; --ink2: #3d4460; --ink3: #6b7290; --rule: #e3e6f0;
-  --blue: #7c9cff; --blue-ink: #3e5bd9; --violet: #c39bff; --violet-ink: #7a4fd6; --green: #7ee0a8; --green-ink: #12955a; --warn: #b4740c;
-  --mono: "kTerm Mono", ui-monospace, Menlo, Consolas, monospace;
-  --sans: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", sans-serif;
-  --wrap: 1180px;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; word-break: keep-all; overflow-wrap: anywhere; }
-a { color: var(--blue-ink); text-decoration: none; }
-a:hover { text-decoration: underline; }
-img, video { display: block; max-width: 100%; }
-button { font: inherit; }
-.wrap { width: min(var(--wrap), 100% - 40px); margin: 0 auto; }
-code { font: 400 .9em var(--mono); background: rgba(18,22,41,.06); border: 1px solid var(--rule); padding: 1px 6px; border-radius: 6px; word-break: break-all; }
-
-/* ---------- wordmark (same as the app icon / SNS cards) ---------- */
-.wm { display: inline-flex; align-items: center; font-family: Inter, sans-serif; font-weight: 900; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
-.wm svg { width: .42em; height: .66em; margin-right: .24em; filter: drop-shadow(0 0 .18em rgba(126,224,168,.5)); }
-.wm .t { background: linear-gradient(180deg, #fff 15%, #b8c6ff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.wm .ai { background: linear-gradient(90deg, #9fb4ff, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
-
-/* ---------- top bar: transparent over the hero, solid after ---------- */
-.top { position: fixed; inset: 0 0 auto; z-index: 30; transition: background .25s, border-color .25s; border-bottom: 1px solid transparent; }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-.top.solid { background: rgba(11,14,24,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--night-line); }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand:hover { text-decoration: none; }
-.brand img { width: 30px; height: 30px; }
-.brand .wm { font-size: 21px; }
-.nav { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 600; }
-.nav a { color: var(--on-night-dim); }
-.nav a:hover { color: #fff; text-decoration: none; }
-.nav .cta { color: var(--night); background: var(--green); padding: 8px 16px; border-radius: 10px; font-weight: 800; }
-.nav .cta:hover { color: var(--night); filter: brightness(1.06); }
-
-/* ---------- buttons ---------- */
-.btn { display: inline-flex; align-items: center; gap: 9px; height: 52px; padding: 0 22px; border-radius: 12px; font-weight: 800; font-size: 16.5px; cursor: pointer; border: 1.5px solid transparent; white-space: nowrap; }
-.btn:hover { text-decoration: none; }
-.btn svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
-.btn.primary { background: var(--green); color: var(--night); box-shadow: 0 10px 30px rgba(126,224,168,.25); }
-.btn.primary:hover { filter: brightness(1.06); }
-.btn.ghost { background: rgba(255,255,255,.04); color: var(--on-night); border-color: rgba(255,255,255,.28); }
-.btn.ghost:hover { background: rgba(255,255,255,.1); }
-
-/* ---------- hero ---------- */
-.hero { position: relative; background: var(--night); color: var(--on-night); padding: 132px 0 0; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(700px 480px at 18% 10%, rgba(124,156,255,.24), transparent 70%),
-              radial-gradient(560px 420px at 88% 30%, rgba(195,155,255,.2), transparent 70%),
-              linear-gradient(180deg, transparent 60%, var(--night2)); }
-/* decoration: the wordmark's prompt chevron + a blinking cursor, drawn big */
-.hero-mark { position: absolute; right: max(-40px, calc(50% - 700px)); top: 70px; width: 520px; height: 520px; pointer-events: none; opacity: .9; }
-.hero-mark .chev { fill: none; stroke: url(#chevGrad); stroke-width: 34; stroke-linecap: round; stroke-linejoin: round; }
-.hero-mark .cur { fill: var(--green); opacity: .85; animation: blink 1.1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.hero .wrap { position: relative; }
 .news { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--night-line); color: var(--on-night-dim); font-size: 14.5px; font-weight: 600; }
 .news:hover { text-decoration: none; background: rgba(255,255,255,.1); }
 .news .tag { flex: none; background: var(--green); color: var(--night); font-weight: 800; border-radius: 999px; padding: 3px 10px; font-size: 13.5px; }
 .news .txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .news .arr { flex: none; color: #fff; }
-h1 { margin-top: 26px; font-size: clamp(40px, 7.2vw, 86px); line-height: 1.08; font-weight: 850; letter-spacing: -.045em; }
-h1 .hl { background: linear-gradient(90deg, #9fb4ff, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { margin-top: 24px; max-width: 640px; font-size: clamp(17px, 2.1vw, 20px); color: var(--on-night-dim); line-height: 1.7; }
-.lead b { color: #fff; font-weight: 700; }
-.ctas { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
 .req { margin-top: 14px; font-size: 14px; color: var(--on-night-dim); }
 .req a { color: var(--on-night-dim); text-decoration: underline; text-underline-offset: 3px; }
-.facts { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 10px 34px; }
-.facts div { display: flex; align-items: baseline; gap: 8px; }
-.facts b { font: 800 26px/1 Inter, var(--sans); letter-spacing: -.02em; color: #fff; }
-.facts span { font-size: 14.5px; color: var(--on-night-dim); }
-
 /* ---------- product tour: tabs + app window ---------- */
 .tour { margin-top: 56px; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
@@ -118,17 +46,6 @@ h1 .hl { background: linear-gradient(90deg, #9fb4ff, var(--violet)); -webkit-bac
 .window .bar span { margin-left: 8px; font: 600 12px var(--mono); color: #7f87a3; }
 .window img { width: 100%; height: auto; aspect-ratio: 1600 / 1013; background: #0d111d; }
 
-/* ---------- light sections ---------- */
-section.s { padding: 112px 0; }
-section.s + section.s { border-top: 1px solid var(--rule); }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 13px var(--mono); letter-spacing: .02em; color: var(--blue-ink); text-transform: uppercase; }
-.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
-.eyebrow.ai { color: var(--violet-ink); }
-h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.15; font-weight: 850; letter-spacing: -.035em; }
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; }
-.split h2 { margin-top: 18px; }
-.split p.body { font-size: 18px; color: var(--ink2); line-height: 1.75; }
-.split p.body b { color: var(--ink); }
 .shot { margin-top: 48px; border-radius: 16px; overflow: hidden; border: 1px solid #d7dbe8; background: #0d111d; box-shadow: 0 30px 70px rgba(25,32,70,.16); }
 .shot img { width: 100%; height: auto; aspect-ratio: 1600 / 1013; }
 .points { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--ink); }
@@ -173,22 +90,6 @@ section.dark + section.s { border-top: 0; }
 .tags { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
 .tags span { background: var(--white); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; font-size: 14.5px; font-weight: 600; color: var(--ink2); }
 
-/* SNS card strip + lightbox */
-.gal-head { margin-top: 56px; display: flex; align-items: end; justify-content: space-between; gap: 12px; }
-.gal-head h3 { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
-.gal-head h3 span { margin-left: 8px; font-size: 15px; font-weight: 600; color: var(--ink3); }
-.gal-nav { display: flex; gap: 8px; flex: none; }
-.gal-nav button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--rule); background: var(--white); color: var(--ink); font-size: 20px; cursor: pointer; }
-.gal-nav button:hover { border-color: #b9c1dc; }
-.gallery { margin-top: 16px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; scrollbar-width: thin; }
-.gallery button { flex: 0 0 clamp(200px, 22%, 260px); scroll-snap-align: start; border: 0; padding: 0; background: none; cursor: zoom-in; border-radius: 14px; outline-offset: 3px; }
-.gallery img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--rule); background: #0d111d; transition: transform .2s; }
-.gallery button:hover img { transform: translateY(-3px); }
-dialog { margin: auto; border: 0; padding: 0; background: transparent; max-width: min(92vw, 560px); }
-dialog::backdrop { background: rgba(5,7,12,.86); backdrop-filter: blur(4px); }
-dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); margin: 0 auto; border-radius: 16px; }
-.lb-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; color: #c9d0e2; font-weight: 600; font-size: 14px; }
-.lb-bar button { border: 1px solid rgba(255,255,255,.2); background: var(--night-card); color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
 
 /* "다른 앱에서 넘어와도" highlight row */
 .hi { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -223,13 +124,6 @@ dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); marg
 .report p { font-size: 15.5px; color: var(--ink2); max-width: 760px; }
 .report p b { color: var(--ink); }
 .report a { flex: none; font-weight: 800; }
-
-/* GitHub icon in the nav */
-.nav .gh { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 8px; }
-.nav .gh svg { width: 20px; height: 20px; fill: currentColor; }
-.nav .gh:hover { background: rgba(255,255,255,.08); }
-.nav .lang { font: 700 13px var(--mono); border: 1px solid var(--night-line); border-radius: 8px; padding: 6px 9px; }
-
 /* privacy */
 .priv { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .priv > div { background: var(--white); border: 1px solid var(--rule); border-radius: 18px; padding: 26px 28px; }
@@ -238,28 +132,6 @@ dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); marg
 .priv dt { margin-top: 16px; font-size: 16px; font-weight: 800; }
 .priv dt small { margin-left: 6px; font-size: 12.5px; font-weight: 700; color: var(--green-ink); background: rgba(18,149,90,.1); border-radius: 6px; padding: 2px 7px; }
 .priv dd { margin-top: 4px; font-size: 15px; color: var(--ink2); }
-
-/* open source credits */
-.oss { margin-top: 44px; border-top: 2px solid var(--ink); }
-.oss-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px 28px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
-.oss-row h3 { font-size: 16px; font-weight: 800; padding-top: 2px; }
-.oss-row ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 24px; }
-.oss-row li b { display: block; font-size: 15.5px; font-weight: 800; }
-.oss-row li span { display: block; font-size: 14px; color: var(--ink2); }
-.oss-row li code { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--ink3); }
-.oss-all { margin-top: 24px; background: var(--white); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 20px; }
-.oss-all summary { cursor: pointer; font-weight: 800; }
-.oss-lic { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
-.oss-lic span { font-size: 13px; background: #eef1fb; border-radius: 999px; padding: 4px 10px; color: var(--ink2); }
-.oss-lic b { color: var(--ink); margin-left: 4px; }
-.oss-all input { margin-top: 14px; width: 100%; font: inherit; font-size: 15px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); }
-.oss-n { margin-top: 10px; font-size: 13.5px; color: var(--ink3); }
-.oss-list { margin-top: 8px; list-style: none; max-height: 420px; overflow-y: auto; border-top: 1px solid var(--rule); }
-.oss-list li { display: grid; grid-template-columns: minmax(0, 1.4fr) 70px minmax(0, 1fr); gap: 4px 12px; padding: 7px 2px; border-bottom: 1px solid var(--rule); font-size: 14px; }
-.oss-list a { color: var(--ink); font-weight: 600; }
-.oss-list small { color: var(--ink3); }
-.oss-list .v { font: 400 12.5px var(--mono); color: var(--ink3); margin-left: 6px; }
-.oss-list code { font-size: 12px; justify-self: start; }
 
 /* AI connection: three plan-like cards */
 .plans { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -273,7 +145,6 @@ dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); marg
 .plan .cost b { color: var(--ink); }
 .plan .ag { margin-top: 14px; font: 700 12.5px var(--mono); color: var(--violet-ink); }
 .plan .ag.off { color: var(--ink3); }
-.note { margin-top: 22px; font-size: 15px; color: var(--ink3); }
 
 /* safety: promise list */
 .promise { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px 72px; align-items: start; }
@@ -342,70 +213,35 @@ dialog img { width: auto; max-width: 100%; max-height: calc(100vh - 110px); marg
 .answer ul { padding-left: 20px; }
 .answer li + li { margin-top: 8px; }
 .answer b { color: var(--ink); }
-
-/* closing band */
-.closing { background: var(--night); color: var(--on-night); text-align: center; padding: 104px 0; position: relative; overflow: hidden; }
-.closing::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(600px 360px at 50% 120%, rgba(124,156,255,.3), transparent 70%); }
-.closing .wrap { position: relative; }
-.closing img { width: 88px; height: 88px; margin: 0 auto; filter: drop-shadow(0 20px 40px rgba(124,156,255,.3)); }
-.closing h2 { margin-top: 24px; }
-.closing p { margin-top: 14px; color: var(--on-night-dim); font-size: 18px; }
-.closing .ctas { justify-content: center; }
-
-footer { background: var(--night); border-top: 1px solid var(--night-line); padding: 30px 0 44px; color: var(--on-night-dim); font-size: 14px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
-footer a { color: var(--on-night-dim); text-decoration: underline; text-underline-offset: 3px; }
-footer .wm { font-size: 18px; }
-
-@media (max-width: 1180px) { .nav a.opt { display: none; } .nav { gap: 18px; } }
 @media (max-width: 960px) {
-  .nav a:not(.cta):not(.lang) { display: none; }
-  .hero-mark { width: 360px; height: 360px; right: -120px; top: 60px; opacity: .45; }
-  .split, .promise { grid-template-columns: 1fr; }
-  .split { gap: 18px; }
+  .promise { grid-template-columns: 1fr; }
   .more, .plans { grid-template-columns: 1fr 1fr; }
   .hi { grid-template-columns: 1fr; }
   .priv { grid-template-columns: 1fr; }
-  .oss-row ul { grid-template-columns: 1fr 1fr; }
   .rel { grid-template-columns: 1fr auto; } .rel ul { grid-column: 1 / -1; grid-row: 2; }
   .picks { grid-template-columns: 1fr 1fr; }
   .flow { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .wrap { width: calc(100% - 32px); }
-  .hero { padding-top: 104px; }
-  .hero-mark { width: 260px; height: 260px; right: -110px; top: 70px; opacity: .3; }
-  .ctas .btn { flex: 1 1 100%; justify-content: center; }
-  .oss-row { grid-template-columns: 1fr; }
-  .oss-row ul { grid-template-columns: 1fr; }
-  .oss-list li { grid-template-columns: minmax(0, 1fr) auto; }
-  .oss-list li code { grid-column: 1 / -1; }
   .ctas .btn.half { flex: 1 1 40%; padding: 0 12px; font-size: 15.5px; }
   .hi, .rel { grid-template-columns: 1fr; }
   .rel { gap: 10px; }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
-  .facts div { flex-direction: column; gap: 4px; }
   .chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .window { border-radius: 10px 10px 0 0; }
   .window .bar { height: 22px; } .window .bar i { width: 8px; height: 8px; }
-  section.s { padding: 76px 0; }
   .points, .steps { grid-template-columns: 1fr; }
   .points div, .steps div { padding: 18px 0 14px !important; border-left: 0 !important; }
   .points div + div, .steps div + div { border-top: 1px solid var(--rule); }
   section.dark .points div + div { border-top-color: var(--night-line); }
   .more, .plans, .picks { grid-template-columns: 1fr; }
-  .gallery button { flex-basis: 70%; }
-  .gal-head h3 span { display: block; margin: 4px 0 0; }
   .shot { margin-left: -16px; margin-right: -16px; border-radius: 0; border-left: 0; border-right: 0; }
   .panel-wrap { padding: 22px 18px 20px; border-radius: 18px; margin-left: -4px; margin-right: -4px; }
   .tabs { display: flex; } .tab { flex: 1; justify-content: center; }
   .cmd { flex-direction: column; }
   .copy { padding: 12px; }
   .meta a { margin-left: 0; }
-  .closing { padding: 80px 0; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero-mark .cur { animation: none; } .top { transition: none; } }
 </style>
 </head>
 <body>
@@ -555,9 +391,6 @@ du -sh /var/* | sort -rh</pre><p>살펴보기만 하는 명령은 묻지 않고 
       <div><p class="k">연결 재사용</p><h3>같은 서버는 한 번만 로그인</h3><p>같은 서버에 새 탭이나 분할을 열면 열린 연결을 함께 써서, 비밀번호나 OTP를 다시 묻지 않습니다.</p></div>
     </div>
     <div class="tags"><span>커맨드 팔레트</span><span>포트 포워딩</span><span>자동 재접속</span><span>탭 · 분할 복원</span><span>tmux 세션 유지</span><span>SFTP 파일 앱 안 편집 · 비교</span><span>이전 명령 자동완성</span><span>셸 통합</span><span>붙여넣기 기록</span><span>Telnet · 시리얼 콘솔</span><span>터미널 안 이미지(imgcat · sixel)</span><span>정확한 한글 조합</span><span>Touch ID · Windows Hello 잠금</span><span>앱 안 업데이트</span><span>테마 · 내 스킨</span><span>5개 언어</span><span>Windows: PowerShell · WSL · Git Bash</span></div>
-
-    <div class="gal-head"><h3>카드로 둘러보기<span>전체 기능 9장 · AI 에이전트 9장</span></h3><div class="gal-nav"><button data-scroll="g-cards" data-dir="-1" aria-label="이전">‹</button><button data-scroll="g-cards" data-dir="1" aria-label="다음">›</button></div></div>
-    <div class="gallery" id="g-cards" data-sets="o:kTerm.AI 기능 소개,g:kTerm.AI AI 에이전트 소개"></div>
   </div>
 </section>
 
@@ -650,27 +483,8 @@ du -sh /var/* | sort -rh</pre><p>살펴보기만 하는 명령은 묻지 않고 
   <div class="wrap">
     <div class="split">
       <div><span class="eyebrow">오픈소스</span><h2>좋은 오픈소스 덕분에<br>만들 수 있었습니다.</h2></div>
-      <p class="body">kTerm.AI 안에는 오픈소스 구성요소 <b>650개</b>가 들어 있습니다(Rust 크레이트 576 · npm 패키지 71 · Windows 구성요소 2 · 글꼴 1). 아래는 주요 프로젝트이고, 라이선스 원문까지 담은 전체 목록은 앱의 <b>설정 → 정보 → 오픈소스 라이선스</b>에서도 볼 수 있습니다.</p>
+      <div><p class="body">kTerm.AI 안에는 오픈소스 구성요소 <b>650개</b>가 들어 있습니다. Tauri · xterm.js · russh · IronRDP · CodeMirror를 비롯한 주요 프로젝트와 전체 목록, 라이선스별 개수를 따로 정리했습니다.</p><a class="more-link" href="oss.html">오픈소스 목록 보기 →</a></div>
     </div>
-    <div class="oss">
-      <div class="oss-row"><h3>앱 틀</h3><ul><li><b>Tauri</b><span>데스크톱 앱 틀 · 화면과 Rust 코어 연결</span><code>Apache-2.0 OR MIT</code></li><li><b>wry · tao</b><span>시스템 웹뷰 · 창과 메뉴</span><code>Apache-2.0 OR MIT · Apache-2.0</code></li><li><b>React</b><span>화면 구성</span><code>MIT</code></li><li><b>Zustand</b><span>화면 상태 관리</span><code>MIT</code></li><li><b>Tokio</b><span>접속 · 전송을 동시에 처리</span><code>MIT</code></li></ul></div>
-      <div class="oss-row"><h3>터미널</h3><ul><li><b>xterm.js</b><span>터미널 화면 그리기</span><code>MIT</code></li><li><b>xterm.js 애드온</b><span>GPU 렌더링 · 검색 · 링크 · 터미널 안 이미지</span><code>MIT</code></li><li><b>portable-pty</b><span>로컬 셸 실행</span><code>MIT</code></li><li><b>serialport</b><span>시리얼 콘솔 접속</span><code>MPL-2.0</code></li></ul></div>
-      <div class="oss-row"><h3>SSH · 네트워크</h3><ul><li><b>russh</b><span>SSH 접속 · 포트 포워딩</span><code>Apache-2.0</code></li><li><b>russh-sftp</b><span>SFTP 파일 전송</span><code>Apache-2.0</code></li><li><b>rustls</b><span>TLS 암호화 통신</span><code>Apache-2.0 OR ISC OR MIT</code></li><li><b>reqwest</b><span>HTTP 요청 · AI 서비스 연결</span><code>MIT OR Apache-2.0</code></li></ul></div>
-      <div class="oss-row"><h3>원격 데스크톱</h3><ul><li><b>IronRDP</b><span>RDP 화면 · 클립보드 · 소리 · 드라이브 공유</span><code>MIT OR Apache-2.0</code></li><li><b>sspi</b><span>RDP 로그인 인증</span><code>MIT OR Apache-2.0</code></li><li><b>noVNC</b><span>VNC 화면 보기</span><code>MPL-2.0</code></li><li><b>arboard</b><span>원격 화면과 클립보드 연결</span><code>MIT OR Apache-2.0</code></li></ul></div>
-      <div class="oss-row"><h3>보안 · 동기화</h3><ul><li><b>keyring</b><span>비밀번호를 키체인 · 자격 증명 관리자에 보관</span><code>MIT OR Apache-2.0</code></li><li><b>argon2</b><span>동기화 비밀번호로 암호화 키 만들기</span><code>MIT OR Apache-2.0</code></li><li><b>chacha20poly1305</b><span>동기화 데이터 암호화</span><code>Apache-2.0 OR MIT</code></li><li><b>bip39</b><span>복구 단어 만들기</span><code>CC0-1.0</code></li><li><b>zxcvbn</b><span>비밀번호 강도 검사</span><code>MIT</code></li><li><b>notify</b><span>동기화 폴더 변화 감지</span><code>CC0-1.0</code></li><li><b>rqrr</b><span>OTP QR 코드 읽기</span><code>(MIT OR Apache-2.0) AND ISC</code></li></ul></div>
-      <div class="oss-row"><h3>편집 · 비교</h3><ul><li><b>CodeMirror 6</b><span>원격 파일 편집기 · 문법 강조</span><code>MIT</code></li><li><b>@codemirror/merge</b><span>저장 전 변경 내용 비교</span><code>MIT</code></li></ul></div>
-      <div class="oss-row"><h3>가져오기</h3><ul><li><b>encoding_rs</b><span>다른 앱의 접속 목록 파일 읽기(EUC-KR · UTF-16)</span><code>(Apache-2.0 OR MIT) AND BSD-3-Clause</code></li></ul></div>
-      <div class="oss-row"><h3>글꼴</h3><ul><li><b>kTerm Mono</b><span>NAVER D2Coding 1.3.2를 터미널용으로 다듬은 기본 글꼴</span><code>OFL-1.1</code></li></ul></div>
-      <div class="oss-row"><h3>Windows</h3><ul><li><b>Microsoft ConPTY</b><span>Windows 콘솔 셸 연결</span><code>MIT</code></li><li><b>WebView2 SDK</b><span>Windows 웹뷰 로더</span><code>BSD-3-Clause</code></li><li><b>windows-rs · webview2-com</b><span>Windows API 호출 · WebView2 설정</span><code>MIT OR Apache-2.0 · MIT</code></li></ul></div>
-    </div>
-    <details class="oss-all" id="oss-all">
-      <summary>전체 650개 목록과 라이선스별 개수 보기</summary>
-      <div class="oss-lic" id="oss-lic"></div>
-      <input type="search" id="oss-q" placeholder="이름이나 라이선스로 찾기 (예: russh, MPL)" aria-label="오픈소스 목록 검색">
-      <p class="oss-n" id="oss-n">불러오는 중…</p>
-      <ol class="oss-list" id="oss-list"></ol>
-    </details>
-    <p class="note">Rust 크레이트 수는 같은 크레이트의 다른 버전까지 센 숫자입니다(이름으로는 534종). 이 페이지의 글꼴 Pretendard · Inter도 SIL 오픈 폰트 라이선스(OFL)입니다.</p>
   </div>
 </section>
 
@@ -764,14 +578,9 @@ du -sh /var/* | sort -rh</pre><p>살펴보기만 하는 명령은 묻지 않고 
 <footer>
   <div class="wrap">
     <span class="wm"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#7ee0a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">kTerm</span><span class="ai">.AI</span></span>
-    <span><a href="https://github.com/01-june-0/k-term-ai-releases">GitHub 저장소</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/releases">모든 릴리스</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/issues/new/choose">문제 알리기</a> · <a href="story.html">만든 이야기</a> · <a href="#oss">오픈소스</a> · <a href="#privacy">개인정보</a> · <a href="en/" hreflang="en">English</a></span>
+    <span><a href="https://github.com/01-june-0/k-term-ai-releases">GitHub 저장소</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/releases">모든 릴리스</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/issues/new/choose">문제 알리기</a> · <a href="story.html">만든 이야기</a> · <a href="oss.html">오픈소스</a> · <a href="#privacy">개인정보</a> · <a href="en/" hreflang="en">English</a></span>
   </div>
 </footer>
-
-<dialog id="lb" aria-label="이미지 크게 보기">
-  <img id="lb-img" alt="">
-  <div class="lb-bar"><button id="lb-prev">‹ 이전</button><span id="lb-n"></span><button id="lb-next">다음 ›</button></div>
-</dialog>
 
 <script>
 (() => {
@@ -838,67 +647,6 @@ du -sh /var/* | sort -rh</pre><p>살펴보기만 하는 명령은 묻지 않고 
   showChip(chips[0]);
   // warm the cache so switching tabs doesn't flash
   addEventListener("load", () => chips.forEach((c) => { new Image().src = `assets/shots/${c.dataset.shot}.webp`; }));
-
-  // SNS card strip (overview o1–9, then agent g1–9) + lightbox
-  const all = [];
-  const gal = document.getElementById("g-cards");
-  gal.dataset.sets.split(",").forEach((set) => {
-    const [key, label] = set.split(":");
-    for (let i = 1; i <= 9; i++) {
-      const src = `assets/cards/${key}${i}.webp`, alt = `${label} ${i}/9`;
-      const idx = all.push({ src, alt }) - 1;
-      const b = document.createElement("button");
-      b.innerHTML = `<img src="${src}" alt="${alt}" loading="lazy" width="1080" height="1350">`;
-      b.addEventListener("click", () => show(idx));
-      gal.appendChild(b);
-    }
-  });
-  document.querySelectorAll("[data-scroll]").forEach((b) => b.addEventListener("click", () => {
-    const g = document.getElementById(b.dataset.scroll);
-    g.scrollBy({ left: Number(b.dataset.dir) * g.clientWidth * 0.8, behavior: "smooth" });
-  }));
-  const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbN = document.getElementById("lb-n");
-  let cur = 0;
-  const show = (i) => {
-    cur = (i + all.length) % all.length;
-    lbImg.src = all[cur].src; lbImg.alt = all[cur].alt; lbN.textContent = `${cur + 1} / ${all.length}`;
-    if (!lb.open) lb.showModal();
-  };
-  document.getElementById("lb-prev").addEventListener("click", () => show(cur - 1));
-  document.getElementById("lb-next").addEventListener("click", () => show(cur + 1));
-  lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
-  lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
-
-  // full open-source list: loaded only when someone opens it
-  const ossAll = document.getElementById("oss-all");
-  let ossRows = null;
-  const ossRender = () => {
-    const q = document.getElementById("oss-q").value.trim().toLowerCase();
-    const hit = ossRows.filter((r) => !q || (r[0] + " " + r[3]).toLowerCase().includes(q));
-    document.getElementById("oss-n").textContent = q ? `${hit.length}개 찾음 / 전체 ${ossRows.length}개` : `전체 ${ossRows.length}개 · 이름순`;
-    document.getElementById("oss-list").innerHTML = hit.map((r) =>
-      `<li><span>${r[4] ? `<a href="${esc(r[4])}">${esc(r[0])}</a>` : esc(r[0])}<span class="v">${esc(r[1])}</span></span><small>${esc(r[2])}</small><code>${esc(r[3])}</code></li>`).join("");
-  };
-  ossAll.addEventListener("toggle", () => {
-    if (!ossAll.open || ossRows) return;
-    // a script, not fetch(): also works when the page is opened as a local file
-    const tag = document.createElement("script");
-    tag.src = "assets/oss.js";
-    tag.onerror = () => { document.getElementById("oss-n").textContent = "목록을 불러오지 못했습니다. 앱의 설정 → 정보 → 오픈소스 라이선스에서 볼 수 있어요."; };
-    tag.onload = () => {
-      const rows = window.KTERM_OSS || [];
-      ossRows = rows;
-      // "MIT OR Apache-2.0", "Apache-2.0 OR MIT" and "MIT/Apache-2.0" are the same choice: count them together
-      const norm = (l) => /AND|\(/.test(l) ? l : l.split(/\s+OR\s+|\//).map((x) => x.trim()).sort().join(" 또는 ");
-      const cnt = {};
-      rows.forEach((r) => { const k = norm(r[3]); cnt[k] = (cnt[k] || 0) + 1; });
-      document.getElementById("oss-lic").innerHTML = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 10)
-        .map(([k, n]) => `<span>${esc(k)}<b>${n}</b></span>`).join("");
-      ossRender();
-    };
-    document.head.appendChild(tag);
-  });
-  document.getElementById("oss-q").addEventListener("input", () => ossRows && ossRender());
 
   // "막혔나요?" picker: one answer at a time, click again to close
   const picks = [...document.querySelectorAll(".pick")], ans = document.getElementById("ans");

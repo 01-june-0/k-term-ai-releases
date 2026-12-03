@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open source — kTerm.AI</title>
+<meta name="description" content="The main projects and the full list, with licenses, of the 650 open-source components in kTerm.AI.">
+<meta property="og:title" content="Open source — kTerm.AI">
+<meta property="og:description" content="The main projects and the full list, with licenses, of the 650 open-source components in kTerm.AI.">
+<meta property="og:image" content="https://01-june-0.github.io/k-term-ai-releases/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0e18">
+<link rel="icon" type="image/png" href="../assets/icon-64.png">
+<link rel="alternate" hreflang="ko" href="https://01-june-0.github.io/k-term-ai-releases/oss.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* open-source page: the main page's section heads + the list blocks */
+.oss { margin-top: 44px; border-top: 2px solid var(--ink); }
+.oss-row { display: grid; grid-template-columns: 150px 1fr; gap: 10px 28px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.oss-row h3 { font-size: 16px; font-weight: 800; padding-top: 2px; }
+.oss-row ul { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 24px; }
+.oss-row li b { display: block; font-size: 15.5px; font-weight: 800; }
+.oss-row li span { display: block; font-size: 14px; color: var(--ink2); }
+.oss-row li code { display: inline-block; margin-top: 4px; font-size: 12px; color: var(--ink3); }
+.oss-all { margin-top: 24px; background: var(--white); border: 1px solid var(--rule); border-radius: 14px; padding: 16px 20px; }
+.oss-lic { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.oss-lic span { font-size: 13px; background: #eef1fb; border-radius: 999px; padding: 4px 10px; color: var(--ink2); }
+.oss-lic b { color: var(--ink); margin-left: 4px; }
+.oss-all input { margin-top: 14px; width: 100%; font: inherit; font-size: 15px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.oss-n { margin-top: 10px; font-size: 13.5px; color: var(--ink3); }
+.oss-list { margin-top: 8px; list-style: none; max-height: 72vh; overflow-y: auto; border-top: 1px solid var(--rule); }
+.oss-list li { display: grid; grid-template-columns: minmax(0, 1.4fr) 70px minmax(0, 1fr); gap: 4px 12px; padding: 7px 2px; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.oss-list a { color: var(--ink); font-weight: 600; }
+.oss-list small { color: var(--ink3); }
+.oss-list .v { font: 400 12.5px var(--mono); color: var(--ink3); margin-left: 6px; }
+.oss-list code { font-size: 12px; justify-self: start; }
+@media (max-width: 960px) {
+  .oss-row ul { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .oss-row { grid-template-columns: 1fr; }
+  .oss-row ul { grid-template-columns: 1fr; }
+  .oss-list li { grid-template-columns: minmax(0, 1fr) auto; }
+  .oss-list li code { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/icon-64.png" alt=""><span class="wm"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#7ee0a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">kTerm</span><span class="ai">.AI</span></span></a>
+    <nav class="nav">
+      <a href="./#features">Features</a>
+      <a class="opt" href="./#agent">AI agent</a>
+      <a class="opt" href="./#ai">Connect AI</a>
+      <a href="./#news">What's new</a>
+      <a href="story.html">The story</a>
+      <a href="./#guide">Install guide</a>
+      <a class="gh" href="https://github.com/01-june-0/k-term-ai-releases" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a class="lang" href="../oss.html" hreflang="ko" lang="ko" aria-label="한국어">한국어</a>
+      <a class="cta" href="./#install">Install</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero sub">
+  <div class="wrap">
+    <span class="eyebrow">Open source</span>
+    <h1>Made possible by<br><span class="hl">great open source</span></h1>
+    <p class="lead">kTerm.AI includes 650 open-source components. Here are the main projects by area, and the full list. The full list with license texts is also in the app under <b>Settings → About → Open-source licenses</b>.</p>
+    <div class="facts">
+      <div><b>650</b><span>open-source components</span></div>
+      <div><b>576</b><span>Rust crates</span></div>
+      <div><b>71</b><span>npm packages</span></div>
+      <div><b>3</b><span>Windows components · font</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">Main projects</span><h2>The main projects,<br>by area</h2></div>
+      <p class="body">What the UI, terminal, SSH, remote desktop and encryption in kTerm.AI are built on.</p>
+    </div>
+    <div class="oss">
+      <div class="oss-row"><h3>App framework</h3><ul><li><b>Tauri</b><span>Desktop app framework · connects the UI to the Rust core</span><code>Apache-2.0 OR MIT</code></li><li><b>wry · tao</b><span>System webview · windows and menus</span><code>Apache-2.0 OR MIT · Apache-2.0</code></li><li><b>React</b><span>UI</span><code>MIT</code></li><li><b>Zustand</b><span>UI state management</span><code>MIT</code></li><li><b>Tokio</b><span>Runs connections and transfers concurrently</span><code>MIT</code></li></ul></div>
+      <div class="oss-row"><h3>Terminal</h3><ul><li><b>xterm.js</b><span>Terminal rendering</span><code>MIT</code></li><li><b>xterm.js add-ons</b><span>GPU rendering · search · links · images in the terminal</span><code>MIT</code></li><li><b>portable-pty</b><span>Runs local shells</span><code>MIT</code></li><li><b>serialport</b><span>Serial console connections</span><code>MPL-2.0</code></li></ul></div>
+      <div class="oss-row"><h3>SSH · Network</h3><ul><li><b>russh</b><span>SSH connections · port forwarding</span><code>Apache-2.0</code></li><li><b>russh-sftp</b><span>SFTP file transfer</span><code>Apache-2.0</code></li><li><b>rustls</b><span>TLS encryption</span><code>Apache-2.0 OR ISC OR MIT</code></li><li><b>reqwest</b><span>HTTP requests · AI service connections</span><code>MIT OR Apache-2.0</code></li></ul></div>
+      <div class="oss-row"><h3>Remote desktop</h3><ul><li><b>IronRDP</b><span>RDP display · clipboard · audio · drive sharing</span><code>MIT OR Apache-2.0</code></li><li><b>sspi</b><span>RDP sign-in authentication</span><code>MIT OR Apache-2.0</code></li><li><b>noVNC</b><span>VNC viewer</span><code>MPL-2.0</code></li><li><b>arboard</b><span>Clipboard sharing with the remote screen</span><code>MIT OR Apache-2.0</code></li></ul></div>
+      <div class="oss-row"><h3>Security · Sync</h3><ul><li><b>keyring</b><span>Keeps passwords in Keychain · Credential Manager</span><code>MIT OR Apache-2.0</code></li><li><b>argon2</b><span>Derives the encryption key from the sync password</span><code>MIT OR Apache-2.0</code></li><li><b>chacha20poly1305</b><span>Encrypts sync data</span><code>Apache-2.0 OR MIT</code></li><li><b>bip39</b><span>Generates recovery words</span><code>CC0-1.0</code></li><li><b>zxcvbn</b><span>Password strength check</span><code>MIT</code></li><li><b>notify</b><span>Watches the sync folder for changes</span><code>CC0-1.0</code></li><li><b>rqrr</b><span>Reads OTP QR codes</span><code>(MIT OR Apache-2.0) AND ISC</code></li></ul></div>
+      <div class="oss-row"><h3>Editing · Diff</h3><ul><li><b>CodeMirror 6</b><span>Remote file editor · syntax highlighting</span><code>MIT</code></li><li><b>@codemirror/merge</b><span>Compares changes before saving</span><code>MIT</code></li></ul></div>
+      <div class="oss-row"><h3>Import</h3><ul><li><b>encoding_rs</b><span>Reads other apps' connection list files (EUC-KR · UTF-16)</span><code>(Apache-2.0 OR MIT) AND BSD-3-Clause</code></li></ul></div>
+      <div class="oss-row"><h3>Font</h3><ul><li><b>kTerm Mono</b><span>The default font: NAVER D2Coding 1.3.2, tuned for the terminal</span><code>OFL-1.1</code></li></ul></div>
+      <div class="oss-row"><h3>Windows</h3><ul><li><b>Microsoft ConPTY</b><span>Connects Windows console shells</span><code>MIT</code></li><li><b>WebView2 SDK</b><span>Windows webview loader</span><code>BSD-3-Clause</code></li><li><b>windows-rs · webview2-com</b><span>Windows API calls · WebView2 setup</span><code>MIT OR Apache-2.0 · MIT</code></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="all">
+  <div class="wrap">
+    <div class="split">
+      <div><span class="eyebrow">Full list</span><h2>All 650,<br>with counts by license</h2></div>
+      <p class="body">Search by name or license. Click a name to open its repository.</p>
+    </div>
+    <div class="oss-all" id="oss-all">
+      <div class="oss-lic" id="oss-lic"></div>
+      <input type="search" id="oss-q" placeholder="Search by name or license (e.g. russh, MPL)" aria-label="Search the open-source list">
+      <p class="oss-n" id="oss-n">Loading…</p>
+      <ol class="oss-list" id="oss-list"></ol>
+    </div>
+    <p class="note">The Rust crate count includes different versions of the same crate (534 by name). The fonts on this page, Pretendard and Inter, are also under the SIL Open Font License (OFL).</p>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <img src="../assets/icon-256.png" alt="">
+    <h2>Put AI next to your terminal.</h2>
+    <p>Free test build · No sign-up · macOS · Windows</p>
+    <div class="ctas">
+      <a class="btn primary" href="./#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9c-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3-2.5c1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Install on macOS</a>
+      <a class="btn ghost" href="./#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.4 4.5v7H3zM11.3 4.4 21 3v8.5h-9.7zM3 12.5h7.4v7L3 18.5zM11.3 12.5H21V21l-9.7-1.4z"/></svg>Install on Windows</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="wm"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#7ee0a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">kTerm</span><span class="ai">.AI</span></span>
+    <span><a href="https://github.com/01-june-0/k-term-ai-releases">GitHub repository</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/releases">All releases</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/issues/new/choose">Report a problem</a> · <a href="story.html">The story</a> · <a href="oss.html">Open source</a> · <a href="./#privacy">Privacy</a> · <a href="../oss.html" hreflang="ko" lang="ko">한국어</a></span>
+  </div>
+</footer>
+
+<script>
+// top bar turns solid once the hero scrolls away (same as the main page)
+(() => { const top = document.getElementById("top"); const f = () => top.classList.toggle("solid", scrollY > 40); addEventListener("scroll", f, { passive: true }); f(); })();
+</script>
+<script>
+(() => {
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  // full open-source list
+  let ossRows = null;
+  const ossRender = () => {
+    const q = document.getElementById("oss-q").value.trim().toLowerCase();
+    const hit = ossRows.filter((r) => !q || (r[0] + " " + r[3]).toLowerCase().includes(q));
+    document.getElementById("oss-n").textContent = q ? `${hit.length} found of ${ossRows.length}` : `${ossRows.length} total · A–Z`;
+    document.getElementById("oss-list").innerHTML = hit.map((r) =>
+      `<li><span>${r[4] ? `<a href="${esc(r[4])}">${esc(r[0])}</a>` : esc(r[0])}<span class="v">${esc(r[1])}</span></span><small>${esc(r[2] === "글꼴" ? "Font" : r[2])}</small><code>${esc(r[3])}</code></li>`).join("");
+  };
+  {
+    // a script, not fetch(): also works when the page is opened as a local file
+    const tag = document.createElement("script");
+    tag.src = "../assets/oss.js";
+    tag.onerror = () => { document.getElementById("oss-n").textContent = "Couldn't load the list. You can also find it in the app under Settings → About → Open-source licenses."; };
+    tag.onload = () => {
+      const rows = window.KTERM_OSS || [];
+      ossRows = rows;
+      // "MIT OR Apache-2.0", "Apache-2.0 OR MIT" and "MIT/Apache-2.0" are the same choice: count them together
+      const norm = (l) => /AND|\(/.test(l) ? l : l.split(/\s+OR\s+|\//).map((x) => x.trim()).sort().join(" or ");
+      const cnt = {};
+      rows.forEach((r) => { const k = norm(r[3]); cnt[k] = (cnt[k] || 0) + 1; });
+      document.getElementById("oss-lic").innerHTML = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 10)
+        .map(([k, n]) => `<span>${esc(k)}<b>${n}</b></span>`).join("");
+      ossRender();
+    };
+    document.head.appendChild(tag);
+  }
+  document.getElementById("oss-q").addEventListener("input", () => ossRows && ossRender());
+})();
+</script>
+</body>
+</html>

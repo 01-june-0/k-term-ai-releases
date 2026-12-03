@@ -10,79 +10,28 @@
 <meta property="og:image" content="https://01-june-0.github.io/k-term-ai-releases/assets/og.jpg">
 <meta name="theme-color" content="#0b0e18">
 <link rel="icon" type="image/png" href="assets/icon-64.png">
-<link rel="alternate" hreflang="en" href="en/story.html">
+<link rel="alternate" hreflang="en" href="https://01-june-0.github.io/k-term-ai-releases/en/story.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-@font-face { font-family: "kTerm Mono"; src: url("assets/fonts/kTermMono-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "kTerm Mono"; src: url("assets/fonts/kTermMono-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
-:root {
-  --night: #0b0e18; --night2: #121734; --night-card: #161c38; --night-line: rgba(255,255,255,.1);
-  --on-night: #eef2fa; --on-night-dim: #a3acc4;
-  --paper: #f5f6fb; --white: #fff; --ink: #121629; --ink2: #3d4460; --ink3: #6b7290; --rule: #e3e6f0;
-  --blue: #7c9cff; --blue-ink: #3e5bd9; --violet: #c39bff; --violet-ink: #7a4fd6; --green: #7ee0a8; --green-ink: #12955a;
-  --mono: "kTerm Mono", ui-monospace, Menlo, Consolas, monospace;
-  --sans: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", sans-serif;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; word-break: keep-all; overflow-wrap: anywhere; }
-a { color: var(--blue-ink); text-decoration: none; }
-a:hover { text-decoration: underline; }
-img { display: block; max-width: 100%; }
-.wrap { width: min(1080px, 100% - 40px); margin: 0 auto; }
-.narrow { width: min(760px, 100% - 40px); margin: 0 auto; }
-.wm { display: inline-flex; align-items: center; font-family: Inter, sans-serif; font-weight: 900; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
-.wm svg { width: .42em; height: .66em; margin-right: .24em; filter: drop-shadow(0 0 .18em rgba(126,224,168,.5)); }
-.wm .t { background: linear-gradient(180deg, #fff 15%, #b8c6ff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.wm .ai { background: linear-gradient(90deg, #9fb4ff, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+/* the story: section heads use the main page's .split; these are the story's own blocks */
+.split.start { align-items: start; }
+.split .body p { font-size: 18px; color: var(--ink2); line-height: 1.75; }
+.split .body p + p { margin-top: 16px; }
+.split .body b { color: var(--ink); }
 
-.top { position: absolute; inset: 0 0 auto; z-index: 10; }
-.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand:hover { text-decoration: none; }
-.brand img { width: 30px; height: 30px; }
-.brand .wm { font-size: 21px; }
-.nav { display: flex; align-items: center; gap: 20px; font-size: 15px; font-weight: 600; }
-.nav a { color: var(--on-night-dim); }
-.nav a:hover { color: #fff; text-decoration: none; }
-.nav .lang { font: 700 13px var(--mono); border: 1px solid var(--night-line); border-radius: 8px; padding: 6px 9px; }
-.nav .cta { color: var(--night); background: var(--green); padding: 8px 16px; border-radius: 10px; font-weight: 800; }
-
-.hero { position: relative; background: var(--night); color: var(--on-night); padding: 150px 0 96px; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(640px 440px at 15% 10%, rgba(124,156,255,.24), transparent 70%), radial-gradient(520px 380px at 90% 40%, rgba(195,155,255,.18), transparent 70%); }
-.hero .wrap { position: relative; }
-.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 700 13px var(--mono); color: var(--blue-ink); }
-.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
-.hero .eyebrow { color: var(--green); }
-h1 { margin-top: 22px; font-size: clamp(38px, 6.4vw, 72px); line-height: 1.1; font-weight: 850; letter-spacing: -.045em; }
-h1 .hl { background: linear-gradient(90deg, #9fb4ff, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { margin-top: 24px; max-width: 660px; font-size: clamp(17px, 2.1vw, 20px); color: var(--on-night-dim); line-height: 1.75; }
-.lead b { color: #fff; }
-.facts { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 14px 40px; }
-.facts div { display: flex; flex-direction: column; gap: 4px; }
-.facts b { font: 800 34px/1 Inter, var(--sans); letter-spacing: -.02em; color: #fff; }
-.facts span { font-size: 14.5px; color: var(--on-night-dim); }
-
-section.s { padding: 104px 0; }
-section.s + section.s { border-top: 1px solid var(--rule); }
-h2 { margin-top: 16px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.18; font-weight: 850; letter-spacing: -.035em; }
-.prose { margin-top: 26px; }
-.prose p { font-size: 18px; color: var(--ink2); line-height: 1.85; }
-.prose p + p { margin-top: 18px; }
-.prose b { color: var(--ink); }
-
-.pains { margin-top: 36px; border-top: 2px solid var(--ink); }
-.pains div { display: grid; grid-template-columns: 220px 1fr; gap: 6px 28px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.pains { margin-top: 48px; border-top: 2px solid var(--ink); }
+.pains div { display: grid; grid-template-columns: 260px 1fr; gap: 6px 28px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
 .pains b { font-size: 16.5px; }
 .pains span { font-size: 16px; color: var(--ink2); }
 
 .quote { margin-top: 40px; padding: 26px 30px; background: var(--night); color: var(--on-night); border-radius: 18px; font-size: 19px; line-height: 1.7; }
 .quote b { color: var(--green); }
 
-.time { margin-top: 40px; list-style: none; position: relative; }
+.time { margin-top: 48px; list-style: none; position: relative; }
 .time::before { content: ""; position: absolute; left: 92px; top: 8px; bottom: 8px; width: 2px; background: var(--rule); }
 .time li { display: grid; grid-template-columns: 76px 1fr; gap: 32px; padding: 14px 0; position: relative; }
 .time li::before { content: ""; position: absolute; left: 87px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--blue-ink); }
@@ -91,63 +40,46 @@ h2 { margin-top: 16px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.18; f
 .time b { display: block; font-size: 17.5px; }
 .time span { font-size: 15.5px; color: var(--ink2); }
 
-.rules { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.rules { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .rules div { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; padding: 24px 26px; }
 .rules .n { font: 800 13px var(--mono); color: var(--violet-ink); }
 .rules h3 { margin-top: 8px; font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
 .rules p { margin-top: 8px; font-size: 15.5px; color: var(--ink2); }
 
-.next { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--ink); }
-.next div { padding: 22px 24px 6px 0; }
-.next div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
-.next h3 { font-size: 18px; font-weight: 800; }
-.next p { margin-top: 6px; font-size: 15.5px; color: var(--ink2); }
+.next { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
+.next div { padding: 22px 26px 4px 0; }
+.next div + div { padding-left: 26px; border-left: 1px solid var(--rule); }
+.next h3 { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+.next p { margin-top: 8px; font-size: 15.5px; color: var(--ink2); }
 
-.closing { background: var(--night); color: var(--on-night); text-align: center; padding: 96px 0; }
-.closing h2 { margin-top: 0; }
-.closing p { margin-top: 12px; color: var(--on-night-dim); font-size: 18px; }
-.closing .ctas { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-.btn { display: inline-flex; align-items: center; height: 52px; padding: 0 24px; border-radius: 12px; font-weight: 800; font-size: 16.5px; }
-.btn:hover { text-decoration: none; }
-.btn.primary { background: var(--green); color: var(--night); }
-.btn.ghost { color: var(--on-night); border: 1.5px solid rgba(255,255,255,.28); }
-.note { margin-top: 20px; font-size: 14px; color: var(--ink3); }
-footer { background: var(--night); border-top: 1px solid var(--night-line); padding: 28px 0 40px; color: var(--on-night-dim); font-size: 14px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
-footer a { color: var(--on-night-dim); text-decoration: underline; text-underline-offset: 3px; }
-footer .wm { font-size: 18px; }
-
-@media (max-width: 860px) {
-  .nav a:not(.cta):not(.lang) { display: none; }
-  .rules { grid-template-columns: 1fr; }
-  .next { grid-template-columns: 1fr; }
-  .next div, .next div + div { padding: 18px 0 12px; border-left: 0; }
+@media (max-width: 960px) {
+  .rules, .next { grid-template-columns: 1fr; }
+  .next div, .next div + div { padding: 18px 0 14px; border-left: 0; }
   .next div + div { border-top: 1px solid var(--rule); }
   .pains div { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .wrap, .narrow { width: calc(100% - 32px); }
-  .hero { padding: 116px 0 72px; }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 16px; }
-  section.s { padding: 72px 0; }
   .time::before { left: 6px; }
   .time li { grid-template-columns: 1fr; gap: 2px; padding-left: 30px; }
   .time li::before { left: 1px; }
   .time time { text-align: left; }
   .quote { padding: 22px; font-size: 17px; }
-  .closing .btn { flex: 1 1 100%; justify-content: center; }
 }
 </style>
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="assets/icon-64.png" alt=""><span class="wm"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#7ee0a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">kTerm</span><span class="ai">.AI</span></span></a>
     <nav class="nav">
       <a href="./#features">기능</a>
+      <a class="opt" href="./#agent">AI 에이전트</a>
+      <a class="opt" href="./#ai">AI 연결</a>
       <a href="./#news">업데이트 소식</a>
+      <a href="story.html" aria-current="page">만든 이야기</a>
       <a href="./#guide">설치 안내</a>
+      <a class="gh" href="https://github.com/01-june-0/k-term-ai-releases" aria-label="GitHub 저장소"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
       <a class="lang" href="en/story.html" hreflang="en" lang="en" aria-label="English">EN</a>
       <a class="cta" href="./#install">설치하기</a>
     </nav>
@@ -155,7 +87,7 @@ footer .wm { font-size: 18px; }
 </header>
 
 <main>
-<section class="hero">
+<section class="hero sub">
   <div class="wrap">
     <span class="eyebrow">만든 이야기</span>
     <h1>앱 네 개를 오가다<br><span class="hl">하나로 만들었습니다</span></h1>
@@ -170,12 +102,13 @@ footer .wm { font-size: 18px; }
 </section>
 
 <section class="s">
-  <div class="narrow">
-    <span class="eyebrow">시작</span>
-    <h2>복사해서 붙여 넣는 일이<br>너무 많았습니다.</h2>
-    <div class="prose">
+  <div class="wrap">
+    <div class="split start">
+      <div><span class="eyebrow">시작</span><h2>복사해서 붙여 넣는 일이<br>너무 많았습니다.</h2></div>
+      <div class="body">
       <p>서버에 접속하는 앱, 파일을 옮기는 앱, 명령어를 물어보는 AI 창이 모두 따로였습니다. 서버 주소와 경로, 에러 메시지를 앱 사이로 계속 복사해 옮겼고, 에러를 AI에게 붙여 넣다 보면 <b>비밀번호 같은 중요한 정보가 섞여 나갈 뻔하기도</b> 했습니다.</p>
       <p>회사에서는 Windows, 집에서는 Mac을 쓰다 보니 서버 목록과 키도 기기마다 흩어졌습니다. 쓰던 도구들은 저마다 좋았지만, 한 가지씩 아쉬웠어요.</p>
+      </div>
     </div>
     <div class="pains">
       <div><b>서버 목록 · 키 관리 앱</b><span>여러 기기 동기화가 유료 구독이고, 접속하면 파일 목록이 함께 열리지 않습니다.</span></div>
@@ -188,12 +121,13 @@ footer .wm { font-size: 18px; }
 </section>
 
 <section class="s">
-  <div class="narrow">
-    <span class="eyebrow">만드는 방식</span>
-    <h2>한 사람과 AI가<br>짝을 이뤄 만듭니다.</h2>
-    <div class="prose">
+  <div class="wrap">
+    <div class="split start">
+      <div><span class="eyebrow">만드는 방식</span><h2>한 사람과 AI가<br>짝을 이뤄 만듭니다.</h2></div>
+      <div class="body">
       <p>kTerm.AI는 한 사람이 AI 코딩 도구와 짝을 이뤄 만들고 있습니다. 반면교사가 되는 앱들을 먼저 조사하고, 요구 사항과 설계를 문서로 정한 뒤, 기능을 작은 단위로 나눠 함께 구현하고 시험합니다. 지금까지의 <b>커밋 112개가 모두 AI와 함께</b> 쓴 것입니다.</p>
       <p>대신 반드시 지키는 원칙이 하나 있습니다. <b>만든 사람이 직접 먼저 써 본다</b>, 입니다. 첫 버전이 나온 다음 날부터 원래 쓰던 터미널 대신 kTerm.AI를 메인 터미널로 쓰고 있고, 쓰다가 발견한 불편함과 부족함이 다음 업데이트의 시작점이 됩니다. 한글 입력이 끊기는 문제를 첫날 고친 것도 그래서입니다.</p>
+      </div>
     </div>
     <ol class="time">
       <li class="big"><time>11.23</time><div><b>조사 · 설계, 그리고 첫 macOS 버전</b><span>비슷한 앱 세 가지를 조사해 요구 사항을 정하고, 같은 날 로컬 셸 · SSH · 서버 목록이 되는 첫 버전을 만들었습니다.</span></div></li>
@@ -211,8 +145,9 @@ footer .wm { font-size: 18px; }
 
 <section class="s">
   <div class="wrap">
-    <span class="eyebrow">약속</span>
-    <h2>편리함보다 먼저<br>정해 둔 네 가지.</h2>
+    <div class="split">
+      <div><span class="eyebrow">약속</span><h2>편리함보다 먼저<br>정해 둔 네 가지.</h2></div>
+    </div>
     <div class="rules">
       <div><p class="n">01</p><h3>개발자 서버를 두지 않습니다</h3><p>kTerm 계정도, 동기화 서버도 없습니다. 기기 사이 동기화는 내가 쓰는 클라우드 폴더를 거치고, 내용은 마스터 비밀번호로 잠근 채로만 오갑니다.</p></div>
       <div><p class="n">02</p><h3>실행 여부는 AI가 정하지 않습니다</h3><p>에이전트가 무엇을 바로 실행할지는 kTerm의 규칙이 정합니다. 위험한 명령은 항상 사람이 확인하고, 사람 없이 끝까지 혼자 도는 실행은 만들지 않습니다.</p></div>
@@ -224,8 +159,9 @@ footer .wm { font-size: 18px; }
 
 <section class="s">
   <div class="wrap">
-    <span class="eyebrow">다음</span>
-    <h2>아직 테스트 버전입니다.</h2>
+    <div class="split">
+      <div><span class="eyebrow">다음</span><h2>아직 테스트 버전입니다.</h2></div>
+    </div>
     <div class="next">
       <div><h3>매일 쓰며 다듬기</h3><p>메인 터미널로 계속 사용하면서 부족함을 메꿔 나갑니다. 그리고 테스터 여러분이 알려준 문제를 먼저 고치겠습니다.</p></div>
       <div><h3>정식 서명</h3><p>지금은 Apple · Microsoft의 정식 서명이 없어, 설치 파일을 직접 받으면 처음 열 때 경고를 한 번 거쳐야 합니다. 설치 명령을 쓰면 더 간단해요. 서명과 공증은 앞으로 할 일입니다.</p></div>
@@ -237,6 +173,7 @@ footer .wm { font-size: 18px; }
 
 <section class="closing">
   <div class="wrap">
+    <img src="assets/icon-256.png" alt="">
     <h2>직접 써 보세요.</h2>
     <p>무료 테스트 버전 · 계정 가입 없음 · macOS · Windows</p>
     <div class="ctas"><a class="btn primary" href="./#install">설치 명령 보기</a><a class="btn ghost" href="./#news">업데이트 소식</a></div>
@@ -247,8 +184,13 @@ footer .wm { font-size: 18px; }
 <footer>
   <div class="wrap">
     <span class="wm"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2 L8 8 L2 14" fill="none" stroke="#7ee0a8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t">kTerm</span><span class="ai">.AI</span></span>
-    <span><a href="./">소개 페이지</a> · <a href="https://github.com/01-june-0/k-term-ai-releases">GitHub 저장소</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/releases">모든 릴리스</a> · <a href="en/story.html" hreflang="en">English</a></span>
+    <span><a href="https://github.com/01-june-0/k-term-ai-releases">GitHub 저장소</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/releases">모든 릴리스</a> · <a href="https://github.com/01-june-0/k-term-ai-releases/issues/new/choose">문제 알리기</a> · <a href="story.html">만든 이야기</a> · <a href="oss.html">오픈소스</a> · <a href="./#privacy">개인정보</a> · <a href="en/story.html" hreflang="en">English</a></span>
   </div>
 </footer>
+
+<script>
+// top bar turns solid once the hero scrolls away (same as the main page)
+(() => { const top = document.getElementById("top"); const f = () => top.classList.toggle("solid", scrollY > 40); addEventListener("scroll", f, { passive: true }); f(); })();
+</script>
 </body>
 </html>
